@@ -1,0 +1,10 @@
+{
+  "name": "cws-canal",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "single-page-application" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "cws-canal", "database_id": "bb4f6ab3-197e-4a9e-94b4-186eb3e006ff" }
+  ],
+  "routes": [ { "pattern": "canal.carolinew.net", "custom_domain": true } ]
+}

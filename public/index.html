@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f0f0f">
+<title>CWS · Estúdio</title>
+<meta name="claude:search" content="Painel no estilo YouTube para aprovar ideias de vídeos de um canal de curiosidades. Cada ideia aparece como um vídeo com miniatura; ao abrir, mostra a proposta editorial e botões para aprovar, corrigir, refinar ou rejeitar, com histórico de decisões. Funciona no celular e no computador, em modo claro e escuro.">
+<style>
+:root{--bg:#fff;--bg2:#f2f2f2;--bg3:#e5e5e5;--fg:#0f0f0f;--fg2:#606060;--line:#e5e5e5;--acc:#e8442e;--ok:#1a7f4b;--no:#b3261e;--warn:#9a6a00;--r:12px}
+:root.dark{--bg:#0f0f0f;--bg2:#272727;--bg3:#3a3a3a;--fg:#f1f1f1;--fg2:#aaa;--line:#303030;--acc:#ff5a44;--ok:#4cc38a;--no:#ff7b72;--warn:#e3b341}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;background:var(--bg);border-bottom:1px solid transparent}
+.logo{display:flex;align-items:center;gap:6px;font-weight:800;letter-spacing:-.5px;font-size:20px;white-space:nowrap}
+.logo i{display:inline-grid;place-items:center;width:30px;height:21px;border-radius:6px;background:var(--acc);color:#fff;font-style:normal;font-size:10px}
+.logo small{font-weight:500;color:var(--fg2);font-size:12px;letter-spacing:0}
+.search{flex:1;max-width:560px;margin:0 auto;display:flex}
+.search input{width:100%;height:40px;padding:0 16px;border:1px solid var(--line);border-radius:40px;background:var(--bg);outline:0}
+.search input:focus{border-color:#1c62b9}
+.ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:18px;flex:none}
+.ib:hover{background:var(--bg2)}
+.new{display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:36px;background:var(--bg2);font-weight:600;white-space:nowrap}
+.new:hover{background:var(--bg3)}
+.layout{display:flex}
+.side{width:220px;flex:none;padding:8px;position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto}
+.side button{display:flex;width:100%;align-items:center;gap:16px;padding:10px 12px;border-radius:10px;text-align:left}
+.side button:hover{background:var(--bg2)}
+.side button.on{background:var(--bg2);font-weight:600}
+.side hr{border:0;border-top:1px solid var(--line);margin:8px 0}
+.side .n{margin-left:auto;font-size:12px;color:var(--fg2)}
+main{flex:1;min-width:0;padding:0 24px 40px}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:12px 0;position:sticky;top:56px;background:var(--bg);z-index:10;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{padding:6px 12px;border-radius:8px;background:var(--bg2);white-space:nowrap;font-weight:500}
+.chip.on{background:var(--fg);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:36px 16px;padding-top:8px}
+.card{cursor:pointer}
+.th{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;display:flex;align-items:flex-end;padding:14px;color:#fff}
+.th b{font-size:clamp(18px,3vw,26px);line-height:1.05;font-weight:900;letter-spacing:-.5px;text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.4);max-width:80%}
+.th .dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.8);font-size:12px;font-weight:600;padding:2px 5px;border-radius:4px}
+.th .st{position:absolute;left:8px;top:8px;font-size:11px;font-weight:700;padding:3px 7px;border-radius:4px;background:rgba(0,0,0,.65);text-transform:uppercase;letter-spacing:.4px}
+.th .grain{position:absolute;inset:0;background:radial-gradient(circle at 75% 20%,rgba(255,255,255,.18),transparent 55%),linear-gradient(180deg,transparent 40%,rgba(0,0,0,.55))}
+.meta{display:flex;gap:12px;padding-top:12px}
+.av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff}
+.meta h3{font-size:16px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta p{color:var(--fg2);font-size:13px;margin-top:4px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.s-pending{background:var(--warn)}.s-radar{background:#1c62b9}.s-approved{background:var(--ok)}.s-rejected{background:var(--no)}.s-refine,.s-fix{background:#8a4fff}
+.empty{padding:60px 0;text-align:center;color:var(--fg2)}
+/* watch */
+.watch{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;padding-top:20px;max-width:1700px}
+.player{aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;position:relative}
+.player .th{height:100%;border-radius:0;padding:5%}
+.player .th b{font-size:clamp(26px,5vw,60px)}
+.player .note{position:absolute;right:12px;top:12px;font-size:12px;background:rgba(0,0,0,.6);color:#fff;padding:4px 8px;border-radius:6px}
+.wt{font-size:20px;font-weight:700;margin:12px 0 10px;line-height:1.3}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar .who{display:flex;gap:10px;align-items:center;margin-right:auto}
+.bar .who small{display:block;color:var(--fg2);font-size:12px}
+.pill{display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:36px;background:var(--bg2);font-weight:600;white-space:nowrap}
+.pill:hover{background:var(--bg3)}
+.pill.ok{background:var(--ok);color:#fff}.pill.no:hover{color:var(--no)}
+.pill:disabled{opacity:.5;cursor:default}
+.desc{background:var(--bg2);border-radius:var(--r);padding:12px;margin-top:12px}
+.desc .k{font-weight:600;font-size:14px}
+.desc h4{font-size:14px;margin:14px 0 4px}
+.desc .tx{white-space:pre-line;font-size:14px}
+.desc.clip .more{max-height:110px;overflow:hidden;-webkit-mask:linear-gradient(#000 60%,transparent)}
+.desc .tog{font-weight:600;margin-top:6px}
+.cm{margin-top:24px}
+.cm h3{font-size:18px;margin-bottom:12px}
+.cbox{display:flex;gap:10px;margin-bottom:20px}
+.cbox textarea{flex:1;border:0;border-bottom:1px solid var(--line);background:transparent;resize:vertical;min-height:38px;padding:8px 0;outline:0}
+.cbox textarea:focus{border-color:var(--fg)}
+.ev{display:flex;gap:12px;margin-bottom:16px}
+.ev p{font-size:14px;white-space:pre-line}
+.ev small{color:var(--fg2);font-size:12px}
+.up{display:flex;gap:8px;cursor:pointer;margin-bottom:10px}
+.up .th{width:168px;flex:none;aspect-ratio:16/9;padding:6px;border-radius:8px}
+.up .th b{font-size:12px}
+.up h4{font-size:14px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.up p{font-size:12px;color:var(--fg2);margin-top:4px}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;display:grid;place-items:center;padding:16px}
+.mod{background:var(--bg);border-radius:16px;width:100%;max-width:520px;padding:20px;max-height:90vh;overflow:auto}
+.mod h2{font-size:18px;margin-bottom:14px}
+.mod label{display:block;font-size:13px;color:var(--fg2);margin:12px 0 4px}
+.mod input,.mod textarea,.mod select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);outline:0}
+.mod textarea{min-height:90px;resize:vertical}
+.mod .row{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+.stars{display:flex;align-items:center;gap:2px;margin-top:10px;font-size:14px;color:var(--fg2)}
+.stars button{font-size:24px;line-height:1;padding:2px;color:var(--bg3)}
+.stars button.on{color:#f5b301}
+.stars span{margin-left:6px}
+.rate{color:#f5b301;font-size:12px;margin-left:4px}
+.busy{display:flex;gap:10px;align-items:center;background:var(--bg2);border-radius:var(--r);padding:12px;margin-top:12px;font-size:14px}
+.busy i{width:16px;height:16px;border:2px solid var(--fg2);border-top-color:transparent;border-radius:50%;animation:sp 1s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.ev.rev .av{background:#d97757!important}
+.toast{position:fixed;left:16px;bottom:16px;background:var(--fg);color:var(--bg);padding:12px 16px;border-radius:8px;z-index:60;font-size:14px;max-width:calc(100% - 32px)}
+.demo{background:#1c62b9;color:#fff;font-size:12px;text-align:center;padding:4px}
+.bnav{display:none}
+@media (max-width:1100px){.watch{grid-template-columns:minmax(0,1fr)}.side{width:72px}.side button{flex-direction:column;gap:4px;font-size:10px;padding:14px 4px}.side .lbl2,.side hr,.side .n{display:none}}
+@media (max-width:700px){
+ .side{display:none}.top{padding:0 8px;gap:4px}.logo small{display:none}
+ .search{display:none}.search.open{display:flex;position:absolute;inset:8px 8px auto 8px;z-index:3}
+ .new span{display:none}.new{padding:0 10px}
+ main{padding:0 0 80px}.chips{padding:10px 12px}
+ .grid{grid-template-columns:1fr;gap:20px}.card .th{border-radius:0}.meta{padding:10px 12px 0}
+ .watch{padding-top:0;gap:0}.player{border-radius:0}.winfo,.cm,.nexts{padding:0 12px}
+ .bar .who{flex-basis:100%;margin-bottom:4px}.pill{padding:0 12px}
+ .bnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--line);z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+ .bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;font-size:10px}
+ .bnav button.on{font-weight:700}
+ .bnav .plus{font-size:26px;line-height:1}
+}
+@media (min-width:701px){.sbtn{display:none}}
+</style>
+</head>
+<body>
+<div id="demo" class="demo" hidden></div>
+<header class="top">
+ <button class="ib" id="home" aria-label="home">☰</button>
+ <div class="logo"><i>▶</i>CWS <small id="tagline"></small></div>
+ <div class="search" id="search"><input id="q" type="search" autocomplete="off"></div>
+ <button class="ib sbtn" id="sbtn" aria-label="search">⌕</button>
+ <button class="ib" id="theme" aria-label="theme">☾</button>
+ <button class="new" id="newBtn">＋ <span data-t="new"></span></button>
+</header>
+<div class="layout">
+ <nav class="side" id="side"></nav>
+ <main id="main"></main>
+</div>
+<nav class="bnav" id="bnav"></nav>
+<script>
+const SEED = [{"id": "ivan", "title": "Ivan: a história real do gorila que passou 27 anos dentro de uma loja", "thumb": "27 ANOS SEM CÉU", "hue": 150, "format": "Minidocumentário", "duration": "8–12 min", "category": "Histórias reais", "source": "Caroline", "status": "pending", "summary": "O filme é quase todo ficção. O episódio separa o que aconteceu do que foi inventado e chega à pergunta central: dá para amar um animal sem entender do que ele precisa?", "sections": [{"h": "Origem da curiosidade", "t": "Assisti à história de Ivan em streaming, adorei e fui atrás de descobrir o que realmente aconteceu."}, {"h": "Abertura (rascunho)", "t": "Sabe quando você termina um filme e não consegue parar de pensar na história? Foi o que aconteceu comigo com o Ivan. Óbvio que não me contentei com o filme. Eu precisava saber o que tinha acontecido de verdade com aquele gorila. E quanto mais eu pesquisava, mais me perguntava como tanta gente conseguiu amar um animal sem perceber o que estava fazendo com ele. Deixa eu te contar."}, {"h": "Estrutura", "t": "1. Gancho: terminei o filme e precisava saber o que era real.\n2. Origem: nascido por volta de 1962 no atual Congo; capturado bebê e vendido em 1964 com uma fêmea, que morreu pouco depois.\n3. A família: criado como um \"filho\" na casa do gerente do pet shop, até ficar grande demais.\n4. A jaula: desde março de 1967, recinto de cerca de 4,3 × 4,3 m no B&I Circus Store, com TV, pneu e barra.\n5. A virada: PAWS começa a campanha em 1987; documentário The Urban Gorilla (1991) o compara a Willie B.\n6. A saída: 1994, B&I em crise cede Ivan ao Woodland Park Zoo, que o empresta ao Zoo Atlanta (outubro de 1994).\n7. O céu: primavera de 1995, primeira vez ao ar livre. Convive com fêmeas, nunca se integra de verdade; cria laços com os tratadores.\n8. Fim e legado: morre em 20 de agosto de 2012, aos 50 anos, sob anestesia para um exame. Cinzas voltam a Tacoma; estátua em 2016.\n9. Fechamento: a diferença entre amar e compreender."}, {"h": "Checagem de fatos", "t": "• \"16/03/1995 pisou na grama\": Zoo Atlanta diz só primavera de 1995. Não usar a data exata.\n• Morte: Zoo Atlanta diz 20/08/2012; Wikipédia diz 21/08 (dia do anúncio). Usar 20.\n• A fêmea que veio com ele: PAWS diz irmã (Burma); outras fontes, Coco, \"presumivelmente não irmã\". Narrar como \"uma fêmea\".\n• 27 anos na loja (1967–1994): confirmado."}, {"h": "Proposta visual", "t": "Paleta fria e dessaturada no ato da loja, abrindo para verde e luz natural em Atlanta. Planta baixa animada da jaula em escala real. Linha do tempo minimalista recorrente. Nada de gorila gerado por IA passado como foto."}, {"h": "Fontes", "t": "Primárias: Zoo Atlanta (zooatlanta.org/ivan), PAWS (paws.org).\nApoio: HistoryLink.org, Seattle Times, AJC, NPR (Barbara J. King, 2012)."}, {"h": "Decisões pendentes", "t": "• Narração com a sua voz ou voz sintética autorizada?\n• Pedir autorização de imagens ao Zoo Atlanta e à PAWS?"}]}, {"id": "willie-b", "title": "Willie B.: o gorila que reaprendeu a ser gorila", "thumb": "DEPOIS DE 27 ANOS, A GRAMA", "hue": 95, "format": "Minidocumentário", "duration": "6–10 min", "category": "Animais", "source": "Radar", "status": "radar", "summary": "O gorila que aparece no documentário que mudou o destino do Ivan. Viveu décadas sozinho num recinto fechado em Atlanta antes de ganhar um habitat ao ar livre.", "sections": [{"h": "Por que você provavelmente gostaria", "t": "É a outra metade da história do Ivan: o caso que serviu de prova de que dava para mudar. Pode virar continuação natural do episódio 1."}, {"h": "Status da pesquisa", "t": "Ainda não verificado. Se aprovar, a pesquisa completa começa e volta como proposta editorial."}]}, {"id": "chicago-rio", "title": "A cidade que fez um rio correr ao contrário", "thumb": "O RIO VIROU", "hue": 210, "format": "Explicativo", "duration": "8–10 min", "category": "Cidades", "source": "Radar", "status": "radar", "summary": "Em 1900, Chicago inverteu o curso do rio que atravessa a cidade para afastar o esgoto do lago de onde tirava água potável.", "sections": [{"h": "Por que você provavelmente gostaria", "t": "Engenharia, cidade e uma decisão com consequências até hoje. Pergunta simples com resposta surpreendente."}, {"h": "Status da pesquisa", "t": "Ainda não verificado. Se aprovar, a pesquisa completa começa e volta como proposta editorial."}]}, {"id": "polvo", "title": "Por que o polvo tem três corações?", "thumb": "3 CORAÇÕES", "hue": 330, "format": "Curiosidade curta", "duration": "4–6 min", "category": "Animais", "source": "Radar", "status": "radar", "summary": "Dois corações bombeiam sangue pelas brânquias e um pelo resto do corpo. E o sangue é azul. O que isso diz sobre como ele vive?", "sections": [{"h": "Por que você provavelmente gostaria", "t": "Inteligência e comportamento animal, com uma pergunta que parece boba e não é. Bom candidato a Short também."}, {"h": "Status da pesquisa", "t": "Ainda não verificado. Se aprovar, a pesquisa completa começa e volta como proposta editorial."}]}];
+const I18N = {
+ pt:{rating:"Sua nota",send:"Enviar ajuste",adjusting:"Claude está aplicando o ajuste…",revised:"Claude ajustou",rev:"Ajuste aplicado. Nova versão para aprovação.",noAdj:"No modo prévia offline o ajuste automático não roda; a nota foi salva.",adjErr:"Não consegui aplicar o ajuste agora. A nota ficou salva.",rated:"Nota",notePh:"Observação ou ajuste (o Claude aplica e gera nova versão)…",loading:"Carregando…",tag:"Estúdio",new:"Nova ideia",search:"Pesquisar ideias",home:"Início",queue:"Para aprovar",approved:"Aprovadas",radar:"Radar",history:"Histórico",all:"Todas",
+  pending:"Aguardando",refine:"Refinar",fix:"Correção",rejected:"Rejeitadas",st_pending:"Aguardando aprovação",st_radar:"Sugestão do radar",st_approved:"Aprovada",st_rejected:"Rejeitada",st_refine:"Em refinamento",st_fix:"Em correção",
+  approve:"Aprovar",reject:"Rejeitar",fixA:"Corrigir",refineA:"Refinar",undo:"Desfazer",more:"…mais",less:"Mostrar menos",notes:"Decisões e notas",
+  noPreview:"Prévia do vídeo ainda não produzida",empty:"Nada por aqui ainda.",nTitle:"Título ou pergunta",nOrigin:"De onde veio a curiosidade?",nLink:"Link (opcional)",nCat:"Categoria",cancel:"Cancelar",save:"Enviar ideia",
+  sent:"Ideia enviada. A proposta editorial volta para aprovação.",done:"Registrado",needNote:"Escreva o que mudar antes de enviar.",token:"Código de acesso do estúdio",enter:"Entrar",demo:"Modo prévia: as decisões ficam só neste navegador.",
+  by:"Proposta do Claude",byR:"Radar de curiosidades",up:"Próximas",v:"versão",you:"Você",ago:"",origin:"Curiosidade da Caroline",ideas:"ideias"},
+ en:{rating:"Your rating",send:"Send adjustment",adjusting:"Claude is applying the adjustment…",revised:"Claude revised",rev:"Adjustment applied. New version awaiting approval.",noAdj:"In offline preview, automatic adjustment doesn't run; the note was saved.",adjErr:"Couldn't apply the adjustment now. The note was saved.",rated:"Rating",notePh:"Note or adjustment (Claude applies it and makes a new version)…",loading:"Loading…",tag:"Studio",new:"New idea",search:"Search ideas",home:"Home",queue:"To approve",approved:"Approved",radar:"Radar",history:"History",all:"All",
+  pending:"Waiting",refine:"Refine",fix:"Fix",rejected:"Rejected",st_pending:"Awaiting approval",st_radar:"Radar suggestion",st_approved:"Approved",st_rejected:"Rejected",st_refine:"Being refined",st_fix:"Being fixed",
+  approve:"Approve",reject:"Reject",fixA:"Fix",refineA:"Refine",undo:"Undo",more:"…more",less:"Show less",notes:"Decisions and notes",
+  noPreview:"Video preview not produced yet",empty:"Nothing here yet.",nTitle:"Title or question",nOrigin:"Where did the curiosity come from?",nLink:"Link (optional)",nCat:"Category",cancel:"Cancel",save:"Send idea",
+  sent:"Idea sent. The editorial proposal will come back for approval.",done:"Saved",needNote:"Write what to change before sending.",token:"Studio access code",enter:"Enter",demo:"Preview mode: decisions stay in this browser only.",
+  by:"Claude's proposal",byR:"Curiosity radar",up:"Up next",v:"version",you:"You",origin:"Caroline's curiosity",ideas:"ideas"},
+ es:{rating:"Tu nota",send:"Enviar ajuste",adjusting:"Claude está aplicando el ajuste…",revised:"Claude ajustó",rev:"Ajuste aplicado. Nueva versión para aprobación.",noAdj:"En la vista previa sin conexión el ajuste automático no corre; la nota quedó guardada.",adjErr:"No pude aplicar el ajuste ahora. La nota quedó guardada.",rated:"Nota",notePh:"Observación o ajuste (Claude lo aplica y crea una nueva versión)…",loading:"Cargando…",tag:"Estudio",new:"Nueva idea",search:"Buscar ideas",home:"Inicio",queue:"Para aprobar",approved:"Aprobadas",radar:"Radar",history:"Historial",all:"Todas",
+  pending:"En espera",refine:"Refinar",fix:"Corrección",rejected:"Rechazadas",st_pending:"Esperando aprobación",st_radar:"Sugerencia del radar",st_approved:"Aprobada",st_rejected:"Rechazada",st_refine:"En refinamiento",st_fix:"En corrección",
+  approve:"Aprobar",reject:"Rechazar",fixA:"Corregir",refineA:"Refinar",undo:"Deshacer",more:"…más",less:"Mostrar menos",notes:"Decisiones y notas",
+  noPreview:"Vista previa del video aún no producida",empty:"Nada por aquí todavía.",nTitle:"Título o pregunta",nOrigin:"¿De dónde vino la curiosidad?",nLink:"Enlace (opcional)",nCat:"Categoría",cancel:"Cancelar",save:"Enviar idea",
+  sent:"Idea enviada. La propuesta editorial volverá para aprobación.",done:"Registrado",needNote:"Escribe qué cambiar antes de enviar.",token:"Código de acceso del estudio",enter:"Entrar",demo:"Modo vista previa: las decisiones quedan solo en este navegador.",
+  by:"Propuesta de Claude",byR:"Radar de curiosidades",up:"A continuación",v:"versión",you:"Tú",origin:"Curiosidad de Caroline",ideas:"ideas"}
+};
+const CATS=["Histórias reais","Animais","Tecnologia","Comportamento humano","Arquitetura","Natureza","Cidades","Arte","Ciência","Curiosidades"];
+const lang=(()=>{const l=(navigator.language||"pt").slice(0,2);return I18N[l]?l:"pt"})();
+const T=k=>I18N[lang][k]??I18N.pt[k]??k;
+document.documentElement.lang=lang;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* theme */
+const applyTheme=t=>{document.documentElement.classList.toggle("dark",t==="dark");document.querySelector('meta[name=theme-color]').content=t==="dark"?"#0f0f0f":"#ffffff"};
+let theme=ls.get("cws-theme")||document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");applyTheme(theme);
+$("#theme").onclick=()=>{theme=theme==="dark"?"light":"dark";ls.set("cws-theme",theme);applyTheme(theme)};
+
+/* data layer: "api" (Cloudflare Worker + D1), "art" (Claude artifact db + Claude), "demo" (this browser only) */
+let MODE="demo",ideas=[],events=[],busy=null,DB=null,SAMPLE=null,loaded=false;
+const STATUS={approve:"approved",reject:"rejected",fix:"fix",refine:"refine"};
+const ADJUST=new Set(["fix","refine","note"]);
+const tok=()=>ls.get("cws-token")||"";
+async function api(path,opt={}){
+ const r=await fetch("/api"+path,{...opt,headers:{"content-type":"application/json","authorization":"Bearer "+tok()}});
+ if(r.status===401){await askToken();return api(path,opt)}
+ if(!r.ok)throw new Error(r.status);return r.json();
+}
+function askToken(){return new Promise(res=>{modal(`<h2>${T("token")}</h2><input id="tk" type="password" autocomplete="current-password"><div class="row"><button class="pill ok" id="tkok">${T("enter")}</button></div>`);
+ $("#tkok").onclick=()=>{ls.set("cws-token",$("#tk").value.trim());closeModal();res()}})}
+function demoLoad(){let s=null;try{s=JSON.parse(ls.get("cws-demo"))}catch(e){}
+ if(s&&s.ideas){ideas=s.ideas;events=s.events}else{ideas=SEED.map((x,i)=>({...x,version:1,created_at:Date.now()-i*36e5}));events=[]}}
+function demoSave(){if(MODE==="demo")ls.set("cws-demo",JSON.stringify({ideas,events}))}
+function toDemo(){MODE="demo";demoLoad();const b=$("#demo");b.hidden=false;b.textContent=T("demo");loaded=true;render()}
+const sortIdeas=()=>ideas.sort((a,b)=>(b.updated_at||b.created_at)-(a.updated_at||a.created_at));
+async function load(){
+ if(window.claude&&claude.use){
+  const timer=setTimeout(()=>{if(!loaded)toDemo()},10000);
+  try{DB=await claude.use("db");SAMPLE=await claude.use("sample")}catch(e){}
+  if(!DB){clearTimeout(timer);if(!loaded)toDemo();return}
+  MODE="art";
+  DB.collection("ideas").onSnapshot(sn=>{clearTimeout(timer);ideas=sn.docs.map(d=>({...d.data(),id:d.id}));sortIdeas();loaded=true;render()},()=>{clearTimeout(timer);if(!loaded)toDemo()});
+  DB.collection("events").onSnapshot(sn=>{events=sn.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>b.created_at-a.created_at);if(loaded)render()});
+  return}
+ try{const r=await fetch("/api/ping");if(!r.ok||!(r.headers.get("content-type")||"").includes("json"))throw 0;MODE="api";const d=await api("/ideas");ideas=d.ideas;events=d.events;loaded=true;render()}
+ catch(e){toDemo()}
+}
+const eid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+async function logEvent(ev){ev={...ev,created_at:Date.now()};
+ if(MODE==="art")await DB.doc("events/"+eid()).set(ev);else{events.unshift({...ev,id:eid()});demoSave()}}
+async function patchIdea(id,patch){patch={...patch,updated_at:Date.now()};
+ if(MODE==="art")await DB.doc("ideas/"+id).update(patch);else{Object.assign(ideas.find(x=>x.id===id),patch);sortIdeas();demoSave()}}
+
+/* CAROLINE_EDITORIAL: what Claude gets to apply an adjustment */
+function prefs(){return events.filter(e=>e.note&&ADJUST.has(e.action)).slice(0,12).map(e=>"- "+e.note).join("\n")||"(nenhuma ainda)"}
+function buildPrompt(it,kind,note){
+ const cur={title:it.title,thumb:it.thumb,format:it.format,duration:it.duration,summary:it.summary,sections:it.sections};
+ return `Você é a direção editorial do canal de YouTube CWS, um canal de curiosidade autoral da Caroline. Aplique o pedido dela à proposta editorial abaixo e devolva a proposta revisada.
+
+Regras:
+- Faça exatamente o que ela pediu e preserve o resto. Não reescreva o que não foi pedido.
+- Não invente opiniões, experiências ou características pessoais da Caroline.
+- Não invente fatos, datas ou números. Se o pedido exigir um fato que você não pode confirmar, escreva "(a verificar)" ao lado.
+- Tom natural, inteligente, curioso, sem frases genéricas, sensacionalismo ou linguagem artificial. Português do Brasil.
+- "thumb" é o texto da miniatura: curto (até 30 caracteres), impactante, em maiúsculas.
+
+Tipo de pedido: ${kind==="refine"?"refinar (melhorar/aprofundar)":kind==="fix"?"corrigir":"observação"}
+Pedido da Caroline: ${note}
+Nota que ela deu à proposta (1 a 5): ${it.rating||"sem nota"}
+Pedidos anteriores dela, para respeitar o estilo:
+${prefs()}
+
+Proposta atual (JSON):
+${JSON.stringify(cur)}
+
+Responda somente com um objeto JSON com as chaves: title, thumb, format, duration, summary, sections (lista de {"h","t"}), changes (uma frase curta dizendo o que você mudou).`}
+function cleanRev(r,it){const str=(v,d,n)=>typeof v==="string"&&v.trim()?v.trim().slice(0,n):d;
+ const sec=Array.isArray(r.sections)?r.sections.filter(x=>x&&x.h&&x.t).slice(0,20).map(x=>({h:String(x.h).slice(0,120),t:String(x.t).slice(0,6000)})):it.sections;
+ return{title:str(r.title,it.title,200),thumb:str(r.thumb,it.thumb,40),format:str(r.format,it.format,60),duration:str(r.duration,it.duration,30),summary:str(r.summary,it.summary,2000),sections:sec.length?sec:it.sections,changes:str(r.changes,"",400)}}
+
+async function act(id,action,note,value){
+ const it=ideas.find(x=>x.id===id);
+ if(MODE==="api"){
+  if(ADJUST.has(action)&&note){busy=id;render()}
+  try{const d=await api("/ideas/"+encodeURIComponent(id)+"/events",{method:"POST",body:JSON.stringify({action,note,value})});ideas=d.ideas;events=d.events;return d.revised}
+  finally{busy=null}}
+ if(action==="rate"){await patchIdea(id,{rating:value});await logEvent({idea_id:id,action,note:"",value,version:it.version||1});return}
+ await logEvent({idea_id:id,action,note:note||"",version:it.version||1});
+ if(STATUS[action])await patchIdea(id,{status:STATUS[action]});
+ if(!(ADJUST.has(action)&&note))return;
+ if(MODE!=="art"||!SAMPLE){toast(T("noAdj"));return}
+ busy=id;render();
+ try{
+  const r=await SAMPLE.json(buildPrompt(it,action,note),{modelTier:"complex"});
+  const v=cleanRev(r||{},it),prev=JSON.stringify({title:it.title,thumb:it.thumb,summary:it.summary,sections:it.sections});
+  const nv=(it.version||1)+1;
+  await patchIdea(id,{title:v.title,thumb:v.thumb,format:v.format,duration:v.duration,summary:v.summary,sections:v.sections,version:nv,status:"pending"});
+  await logEvent({idea_id:id,action:"revision",note:v.changes,version:nv,prev});
+  return true
+ }catch(e){toast(T("adjErr"))}
+ finally{busy=null}
+}
+async function addIdea(o){
+ const data={title:o.title,thumb:o.title.slice(0,28).toUpperCase(),hue:Math.floor(Math.random()*360),format:"—",duration:"—",category:o.category,source:"Caroline",status:"pending",summary:o.origin,sections:[{h:"Origem da curiosidade",t:o.origin+(o.link?"\n"+o.link:"")}],version:1,created_at:Date.now()};
+ if(MODE==="api"){const d=await api("/ideas",{method:"POST",body:JSON.stringify(o)});ideas=d.ideas;events=d.events;return}
+ const id="i"+eid();
+ if(MODE==="art")await DB.doc("ideas/"+id).set(data);else{ideas.unshift({...data,id});demoSave()}
+}
+
+/* ui helpers */
+const stLabel=s=>T("st_"+s);
+const thumb=(it,extra="")=>`<div class="th" style="background:linear-gradient(135deg,hsl(${it.hue} 35% 22%),hsl(${(it.hue+40)%360} 45% 12%))"><div class="grain"></div>${extra}<b style="position:relative">${esc(it.thumb)}</b></div>`;
+const avatar=it=>`<div class="av" style="background:${it.source==="Radar"?"#1c62b9":"var(--acc)"}">${it.source==="Radar"?"◎":"CW"}</div>`;
+const when=t=>{if(!t)return"";const d=(Date.now()-t)/1000,rtf=new Intl.RelativeTimeFormat(lang,{numeric:"auto"});
+ for(const[u,s]of[["year",31536e3],["month",2592e3],["day",86400],["hour",3600],["minute",60]])if(d>=s)return rtf.format(-Math.floor(d/s),u);return rtf.format(0,"minute")};
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2600)}
+function modal(h){closeModal();const o=document.createElement("div");o.className="ov";o.id="ov";o.innerHTML=`<div class="mod">${h}</div>`;o.onclick=e=>{if(e.target===o)closeModal()};document.body.append(o)}
+function closeModal(){$("#ov")?.remove()}
+
+/* routing */
+let filter="all",q="";
+const NAV=[["home","⌂"],["queue","✓"],["radar","◎"],["approved","★"],["history","↺"]];
+function route(){return(location.hash.slice(1)||"home").split("/")}
+function go(h){location.hash=h}
+function renderNav(){const [r]=route();const cnt={queue:ideas.filter(i=>["pending","fix","refine"].includes(i.status)).length,radar:ideas.filter(i=>i.status==="radar").length,approved:ideas.filter(i=>i.status==="approved").length};
+ $("#side").innerHTML=NAV.map(([k,ic],i)=>`${i===3?"<hr>":""}<button class="${r===k?"on":""}" data-go="${k}"><span>${ic}</span><span class="lbl">${T(k)}</span>${cnt[k]?`<span class="n">${cnt[k]}</span>`:""}</button>`).join("");
+ $("#bnav").innerHTML=[NAV[0],NAV[1],["new","＋"],NAV[2],NAV[4]].map(([k,ic])=>`<button class="${r===k?"on":""}" data-go="${k}"><span class="${k==="new"?"plus":""}">${ic}</span>${k==="new"?"":T(k)}</button>`).join("");
+ document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>b.dataset.go==="new"?newIdea():go(b.dataset.go));
+}
+function listFor(r){let l=[...ideas];
+ if(r==="queue")l=l.filter(i=>["pending","fix","refine"].includes(i.status));
+ if(r==="radar")l=l.filter(i=>i.status==="radar");
+ if(r==="approved")l=l.filter(i=>i.status==="approved");
+ if(filter!=="all")l=l.filter(i=>i.category===filter);
+ if(q){const s=q.toLowerCase();l=l.filter(i=>(i.title+" "+i.summary+" "+i.category).toLowerCase().includes(s))}
+ return l}
+function renderList(r){
+ const cats=["all",...new Set(ideas.map(i=>i.category))];
+ const l=listFor(r);
+ $("#main").innerHTML=`<div class="chips">${cats.map(c=>`<button class="chip ${filter===c?"on":""}" data-c="${esc(c)}">${c==="all"?T("all"):esc(c)}</button>`).join("")}</div>
+ ${l.length?`<div class="grid">${l.map(it=>`<article class="card" data-id="${esc(it.id)}">${thumb(it,`<span class="st">${esc(stLabel(it.status))}</span><span class="dur">${esc(it.duration)}</span>`)}
+ <div class="meta">${avatar(it)}<div><h3>${esc(it.title)}</h3><p>${esc(it.source==="Radar"?T("byR"):T("origin"))} · ${esc(it.format)}</p><p><span class="dot s-${it.status}"></span>${esc(stLabel(it.status))} · ${when(it.updated_at||it.created_at)}${starTxt(it.rating)}</p></div></div></article>`).join("")}</div>`:`<div class="empty">${T("empty")}</div>`}`;
+ document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filter=b.dataset.c;render()});
+ document.querySelectorAll(".card").forEach(c=>c.onclick=()=>go("watch/"+c.dataset.id));
+}
+const evLabel=e=>e.action==="revision"?T("revised"):e.action==="rate"?T("rated")+" "+"★".repeat(e.value||0):T({approve:"approve",reject:"reject",fix:"fixA",refine:"refineA"}[e.action]||"notes");
+const evRow=(e,withTitle)=>{const it=ideas.find(i=>i.id===e.idea_id),rev=e.action==="revision";
+ return`<div class="ev ${rev?"rev":""}" ${withTitle?`style="cursor:pointer" data-id="${esc(e.idea_id)}"`:""}><div class="av" style="background:var(--acc)">${rev?"✦":"CW"}</div><div><small>${rev?"Claude":T("you")} · ${esc(evLabel(e))} · ${when(e.created_at)} · ${T("v")} ${e.version}</small><p>${withTitle?`<b>${esc(it?.title||e.idea_id)}</b>${e.note?"\n":""}`:""}${esc(e.note||"")}</p></div></div>`};
+const starTxt=n=>n?`<span class="rate">${"★".repeat(n)}</span>`:"";
+function renderHistory(){
+ const l=events.slice(0,200);
+ $("#main").innerHTML=`<div class="cm" style="max-width:760px">${l.length?l.map(e=>evRow(e,true)).join(""):`<div class="empty">${T("empty")}</div>`}</div>`;
+ document.querySelectorAll(".ev[data-id]").forEach(c=>c.onclick=()=>go("watch/"+c.dataset.id));
+}
+let lastWatch=null,descOpen=false;
+function renderWatch(id){
+ const it=ideas.find(i=>i.id===id);if(!it)return go("home");
+ const draft=$("#note")?.value||"";if(lastWatch!==id){descOpen=false}
+ const ev=events.filter(e=>e.idea_id===id);
+ const nexts=ideas.filter(i=>i.id!==id).slice(0,12);
+ const S=it.sections||[],isBusy=busy===id,r=it.rating||0;
+ $("#main").innerHTML=`<div class="watch"><div>
+ <div class="player">${thumb(it)}<span class="note">${T("noPreview")}</span></div>
+ <div class="winfo"><h1 class="wt">${esc(it.title)}</h1>
+ <div class="bar"><div class="who">${avatar(it)}<div><b>${esc(it.source==="Radar"?T("byR"):T("by"))}</b><small><span class="dot s-${it.status}"></span>${esc(stLabel(it.status))} · ${T("v")} ${it.version||1}</small></div></div>
+ <button class="pill ${it.status==="approved"?"ok":""}" data-a="approve" ${isBusy?"disabled":""}>👍 ${T("approve")}</button>
+ <button class="pill" data-a="fix" ${isBusy?"disabled":""}>✎ ${T("fixA")}</button>
+ <button class="pill" data-a="refine" ${isBusy?"disabled":""}>✦ ${T("refineA")}</button>
+ <button class="pill no" data-a="reject" ${isBusy?"disabled":""}>👎 ${T("reject")}</button></div>
+ <div class="stars" role="radiogroup" aria-label="${T("rating")}">${[1,2,3,4,5].map(n=>`<button class="${n<=r?"on":""}" data-s="${n}" aria-label="${n}">★</button>`).join("")}<span>${T("rating")}${r?": "+r+"/5":""}</span></div>
+ ${isBusy?`<div class="busy"><i></i>${T("adjusting")}</div>`:""}
+ <div class="desc ${descOpen?"":"clip"}" id="desc"><div class="k">${esc(it.format)} · ${esc(it.duration)} · ${esc(it.category)}</div><div class="tx" style="margin-top:6px">${esc(it.summary)}</div>
+ <div class="more">${S.map(s=>`<h4>${esc(s.h)}</h4><div class="tx">${esc(s.t)}</div>`).join("")}</div>
+ ${S.length?`<button class="tog" id="tog">${descOpen?T("less"):T("more")}</button>`:""}</div></div>
+ <div class="cm"><h3>${T("notes")} · ${ev.length}</h3>
+ <div class="cbox"><div class="av" style="background:var(--acc)">CW</div><textarea id="note" placeholder="${T("notePh")}"></textarea><button class="pill" id="send" ${isBusy?"disabled":""}>${T("send")}</button></div>
+ ${ev.map(e=>evRow(e,false)).join("")}</div>
+ </div><aside class="nexts"><h3 style="font-size:16px;margin:12px 0">${T("up")}</h3>${nexts.map(n=>`<div class="up" data-id="${esc(n.id)}">${thumb(n)}<div><h4>${esc(n.title)}</h4><p>${esc(n.source==="Radar"?T("byR"):T("origin"))}${starTxt(n.rating)}</p><p><span class="dot s-${n.status}"></span>${esc(stLabel(n.status))}</p></div></div>`).join("")}</aside></div>`;
+ if(lastWatch!==id){scrollTo(0,0);lastWatch=id}
+ $("#note").value=draft;
+ $("#tog")&&($("#tog").onclick=()=>{descOpen=!descOpen;$("#desc").classList.toggle("clip",!descOpen);$("#tog").textContent=descOpen?T("less"):T("more")});
+ document.querySelectorAll(".up").forEach(c=>c.onclick=()=>go("watch/"+c.dataset.id));
+ document.querySelectorAll("[data-s]").forEach(b=>b.onclick=async()=>{const n=+b.dataset.s;try{await act(id,"rate","",n===r?0:n);render()}catch(e){toast("Erro "+e.message)}});
+ const run=async(a,note)=>{
+  try{$("#note").value="";const rev=await act(id,a,note);toast(rev?T("rev"):T("done"));descOpen=!!rev||descOpen;render()}
+  catch(e){toast(T("adjErr"));render()}};
+ document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const a=b.dataset.a,note=$("#note").value.trim();
+  if((a==="fix"||a==="refine")&&!note){toast(T("needNote"));$("#note").focus();return}
+  b.disabled=true;run(a,note)});
+ $("#send").onclick=()=>{const n=$("#note").value.trim();if(!n)return $("#note").focus();run("note",n)};
+}
+function newIdea(){modal(`<h2>${T("new")}</h2><label>${T("nTitle")}</label><input id="nt" maxlength="140"><label>${T("nOrigin")}</label><textarea id="no"></textarea><label>${T("nLink")}</label><input id="nl" type="url" inputmode="url"><label>${T("nCat")}</label><select id="nc">${CATS.map(c=>`<option>${c}</option>`).join("")}</select><div class="row"><button class="pill" id="nx">${T("cancel")}</button><button class="pill ok" id="ns">${T("save")}</button></div>`);
+ $("#nt").focus();$("#nx").onclick=closeModal;
+ $("#ns").onclick=async()=>{const o={title:$("#nt").value.trim(),origin:$("#no").value.trim(),link:$("#nl").value.trim(),category:$("#nc").value};if(!o.title)return $("#nt").focus();
+  await addIdea(o);closeModal();toast(T("sent"));go("queue");render()}}
+function render(){if(!loaded){$("#main").innerHTML=`<div class="empty">${T("loading")}</div>`;return}const [r,id]=route();renderNav();if(r!=="watch")lastWatch=null;if(r==="watch")renderWatch(id);else if(r==="history")renderHistory();else renderList(r)}
+
+/* static texts */
+$("#tagline").textContent=T("tag");document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T(e.dataset.t));$("#q").placeholder=T("search");
+$("#q").oninput=e=>{q=e.target.value;if(route()[0]==="watch")go("home");else render()};
+$("#sbtn").onclick=()=>{$("#search").classList.toggle("open");$("#q").focus()};
+$("#q").onblur=()=>$("#search").classList.remove("open");
+$("#home").onclick=()=>go("home");$("#newBtn").onclick=newIdea;
+addEventListener("hashchange",render);
+render();load();
+</script>
+</body>
+</html>
