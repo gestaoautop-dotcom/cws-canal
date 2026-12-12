@@ -5,7 +5,7 @@
   "thumb": "27 ANOS SEM CÉU",
   "hue": 150,
   "format": "Minidocumentário",
-  "duration": "6–7 min",
+  "duration": "7–8 min",
   "category": "Histórias reais",
   "source": "Caroline",
   "status": "pending",
@@ -40,8 +40,16 @@
     "t": "Zoo Atlanta (zooatlanta.org/ivan): chegada em out/1994, primeira vez ao ar livre na primavera de 1995, convívio com fêmeas, sem filhotes, morte em 20/08/2012.\nPAWS: campanha a partir de 1987, mais de 7 anos, abaixo-assinados, protestos, boicote, US$ 30 mil, documentário de 1991.\nHistoryLink (ensaio 20534): mudança para a jaula em 4/3/1967, captura em 1964, criação pela família Johnston.\nTacoma Public Library (fotos de 1973): recinto 14 × 14 pés, Burma comprada junto em 1964.\nSeattle Times (1994): crise financeira da B&I.\nPoint Defiance Zoo / News Tribune: estátua de bronze inaugurada em 26/10/2016, do artista Douglas Granum."
    },
    {
+    "h": "Depoimentos de quem conviveu com o Ivan",
+    "t": "• Larry Johnston, irmão de criação (13 anos em 1964): o Ivan era como um irmão mais novo, não um bicho; adorava lutar e destruía poltronas. Quando ele foi para a jaula, Larry dormiu ao lado por cerca de dois meses e meio, afastando a cama aos poucos. (KING 5)\n• Lois Johnston, mãe: nos filmes caseiros, faz cócegas, dá espaguete e leva o Ivan ao parquinho. (KING 5)\n• Joyce Barr, tratadora no B&I por 3 anos: clientes encomendavam pinturas em cores; ele arrancava os pelos quando ficava nervoso. Em 2002 visitou o Ivan em Atlanta, e o tratador de lá achou que ele a reconheceu. (Key Peninsula News 2016; AP 2002)\n• Jodi Carrigan, tratadora principal no Zoo Atlanta: contou no memorial que ele gostava de usar sombreiro; diz que o legado dele beneficia a espécie. (NPR 2013; 2016)\n• Dra. Hayley Murphy, veterinária do Zoo Atlanta: dizia que o Ivan era o gorila favorito dela e mantinha uma foto dele emoldurada. (AJC)\n• Ron Irwin, dono da B&I: defendia que o Ivan era como alguém da família e resistia à mudança. (Seattle Times 1994)\n• Lisa Wathne, PAWS: disse que qualquer gorila em cativeiro sonharia com o Zoo Atlanta. (Herald 2012)\n• Visitantes: uma repórter lembra de crianças batendo no vidro; um casal diz que, na época, ninguém que conheciam achava aquilo errado. (KNKX 2020)\n• Barbara J. King, antropóloga: os anos de privação deixaram marcas, e ele nunca se adaptou de verdade ao convívio com gorilas. (NPR 2012)"
+   },
+   {
+    "h": "As pinturas do Ivan",
+    "t": "• Os tratadores davam papel e tinta para ele ter o que fazer.\n• Pintava com o dedo ou com papel-toalha. Algumas têm marca de lábio ou de dedo; muitas têm palha e pelo grudados na tinta.\n• Clientes encomendavam pinturas em cores específicas (uma em cores dos Seahawks).\n• Quando não queria pintar, devolvia o papel pela grade; se insistissem, rasgava.\n• Há relatos de que ele 'assinava' com a digital do polegar (a confirmar).\n• A coleção de Joyce Barr foi exposta na Key Center Library (Washington) em 2016.\n• Ideia: mostrar as pinturas em close e perguntar se aquilo era arte ou só a única coisa que ele tinha para fazer."
+   },
+   {
     "h": "A verificar antes de gravar",
-    "t": "• Detalhes da infância na casa da família (roupas, comer à mesa): aparecem em reportagens, mas confirmar numa fonte primária.\n• Se as pinturas do Ivan eram vendidas pela loja.\n• Se a B&I também tinha elefante e chimpanzés na época (AJC menciona)."
+    "t": "• Qual episódio de Daktari teve o Ivan, e quem tem os direitos.\n• Se a foto do pin com magnólia é mesmo o Ivan e quem fotografou (provável: Dean Koepfler, The News Tribune).\n• 'Assinatura' com o polegar nas pinturas.\n• Se a B&I também tinha elefante e chimpanzés na época (AJC menciona)."
    }
   ],
   "script": [
@@ -81,30 +89,32 @@
     "id": "c4",
     "t": "1:39",
     "title": "Criado como um filho",
-    "narr": "Nos primeiros anos, ele não morou numa jaula. Morou numa casa. A família do gerente do pet shop do B&I criou o Ivan dentro de casa, como se fosse uma criança. Até que ele cresceu. Um gorila de três, quatro anos já é forte demais para caber numa casa.",
-    "visual": "Foto de arquivo da família com o Ivan bebê (a licenciar). Se não houver licença: ilustração identificada como reconstrução.",
+    "narr": "Nos primeiros anos, ele não morou numa jaula. Morou numa casa em Tacoma, com a família do gerente do pet shop do B&I. O filho da família, Larry, tinha 13 anos e conta que o Ivan era como um irmão mais novo, não um bicho de estimação. A mãe, Lois, fazia cócegas nele, dava prato de espaguete e levava ao parquinho. Ele adorava lutar e destruía as poltronas da casa. A família chegou a levar o Ivan para Hollywood, para gravar um episódio de série de TV. Até que ele cresceu. Um gorila de três anos já é forte demais para caber numa casa.",
+    "visual": "Filmes caseiros da família Johnston (Ivan bebê em casa, no parquinho). Se não houver licença: ilustração identificada como reconstrução.",
     "assets": [
-     "h1",
+     "v4",
+     "v5",
      "p6"
     ]
    },
    {
     "id": "c5",
-    "t": "2:07",
+    "t": "2:33",
     "title": "A jaula",
-    "narr": "Em 4 de março de 1967, o Ivan foi levado para um recinto construído dentro da loja. Mais ou menos quatro metros por quatro. Tinha uma janela para o público, uma televisão, um pneu e uma barra para ele se pendurar. As pessoas vinham de longe para ver o gorila do shopping. Ele chegou a pintar com os dedos. Foram 27 anos ali dentro. Sem outro gorila. Sem céu.",
-    "visual": "Planta baixa animada da jaula em escala real, com a silhueta de um gorila adulto e de uma pessoa ao lado. Fotos de 1973 do Ivan na jaula.",
+    "narr": "Em 4 de março de 1967, o Ivan foi levado para um recinto construído dentro da loja. Mais ou menos quatro metros por quatro. Tinha uma janela para o público, uma televisão, um pneu e uma barra para ele se pendurar. Nas primeiras semanas, o Larry dormiu ao lado da jaula, afastando a cama um pouquinho a cada noite, para o Ivan se acostumar. Para ele ter o que fazer, os tratadores davam papel e tinta. O Ivan pintava com os dedos, às vezes com um papel-toalha. Tinha cliente que encomendava pintura em cores específicas. Quando ele não queria pintar, devolvia o papel pela grade. Se insistissem, rasgava. Foram 27 anos ali dentro. Sem outro gorila. Sem céu.",
+    "visual": "Planta baixa animada da jaula em escala real. Fotos de 1973 do Ivan na jaula. Pinturas originais do Ivan em close: dedadas, marcas de lábio, palha e pelo grudados na tinta.",
     "assets": [
      "p2",
      "h1",
-     "h3"
+     "h3",
+     "h8"
     ]
    },
    {
     "id": "c6",
-    "t": "2:45",
+    "t": "3:33",
     "title": "Quando alguém percebeu",
-    "narr": "Em 1987, uma organização de proteção animal de Washington, a PAWS, começou uma campanha para tirar o Ivan dali. Levou mais de sete anos. Teve abaixo-assinado, protesto na porta da loja, boicote, anúncio em jornal. Em 1991, um documentário da National Geographic, The Urban Gorilla, mostrou o Ivan sozinho no concreto ao lado de outro gorila, o Willie B., que estava reaprendendo a viver ao ar livre em Atlanta. A comparação foi tão forte que o caso virou assunto no país inteiro.",
+    "narr": "E o público? Uma repórter que visitou o Ivan nessa época lembra de crianças batendo no vidro e de gente tirando foto. Um casal que frequentava a loja diz que ele parecia triste, olhando pela janela, e que ninguém que eles conheciam achava aquilo errado. Em 1987, uma organização de proteção animal de Washington, a PAWS, começou uma campanha para tirar o Ivan dali. Levou mais de sete anos. Teve abaixo-assinado, protesto na porta da loja, boicote, anúncio em jornal. Em 1991, um documentário da National Geographic, The Urban Gorilla, mostrou o Ivan sozinho no concreto ao lado de outro gorila, o Willie B., que estava reaprendendo a viver ao ar livre em Atlanta. A comparação foi tão forte que o caso virou assunto no país inteiro.",
     "visual": "Fotos de protestos (PAWS, com autorização). Trecho do documentário de 1991 (a licenciar). Placa da estátua do Willie B.",
     "assets": [
      "h5",
@@ -114,9 +124,9 @@
    },
    {
     "id": "c7",
-    "t": "3:29",
+    "t": "4:38",
     "title": "A saída",
-    "narr": "Em 1994, com a loja em crise financeira e a pressão do público, os donos abriram mão do Ivan. Ele foi doado ao zoológico de Seattle, o Woodland Park, que não tinha espaço para ele e o emprestou de forma permanente ao Zoo Atlanta. Atlanta foi escolhida porque a equipe já tinha experiência em socializar um gorila que viveu sozinho. Em outubro de 1994, o Ivan fez a viagem.",
+    "narr": "O dono da loja, Ron Irwin, dizia que o Ivan era como alguém da família, e que levar ele para longe poderia matá-lo. Mas em 1994, com a loja em crise financeira e a pressão do público, a família abriu mão do Ivan. Ele foi doado ao zoológico de Seattle, o Woodland Park, que não tinha espaço para ele e o emprestou de forma permanente ao Zoo Atlanta. Atlanta foi escolhida porque a equipe já tinha experiência em socializar um gorila que viveu sozinho. Em outubro de 1994, o Ivan fez a viagem.",
     "visual": "Mapa: Tacoma → Seattle → Atlanta. Cobertura de TV da mudança (a licenciar).",
     "assets": [
      "p1",
@@ -126,23 +136,27 @@
    },
    {
     "id": "c8",
-    "t": "4:07",
+    "t": "5:27",
     "title": "O céu",
-    "narr": "Na primavera de 1995, o Ivan saiu ao ar livre pela primeira vez em quase 30 anos. Conheceu outros gorilas. Conviveu com fêmeas, mas nunca se integrou de verdade ao grupo e não teve filhotes. Quem cuidava dele dizia que ele criou laços fortes com os tratadores. Talvez porque humanos fossem a única família que ele conheceu.",
+    "narr": "Na primavera de 1995, o Ivan saiu ao ar livre pela primeira vez em quase 30 anos. Conheceu outros gorilas. Conviveu com fêmeas, mas nunca se integrou de verdade ao grupo e não teve filhotes. Odiava frio e umidade: usava um saco de juta para proteger os pés da grama molhada. A tratadora dele em Atlanta, Jodi Carrigan, conta que ele gostava de usar um sombreiro. Em 2002, a Joyce Barr, que tinha cuidado dele na loja, foi visitá-lo. O tratador de lá achou que o Ivan a reconheceu. Talvez porque humanos fossem a única família que ele conheceu.",
     "visual": "Foto do Ivan em Atlanta (2009). Gorilas no habitat do Zoo Atlanta, identificados como 'outros gorilas do zoo'.",
     "assets": [
      "f1",
      "f4",
-     "h4"
+     "h4",
+     "e2",
+     "e3"
     ]
    },
    {
     "id": "c9",
-    "t": "4:39",
+    "t": "6:18",
     "title": "O fim e o legado",
-    "narr": "Em 20 de agosto de 2012, o Ivan foi anestesiado para um exame e não acordou. Tinha 50 anos, idade avançada para um gorila. As cinzas voltaram para Tacoma, a pedido da família Irwin. Em 2016, uma estátua de bronze dele foi inaugurada perto da entrada do zoológico de Point Defiance, em Tacoma. E a história virou livro, peça e filme.",
-    "visual": "Memorial do Ivan no Zoo Atlanta. Entrada do Point Defiance Zoo. Linha do tempo fechando em 2016.",
+    "narr": "Em 20 de agosto de 2012, o Ivan foi anestesiado para um exame e não acordou. Tinha 50 anos, idade avançada para um gorila. As cinzas voltaram para Tacoma, a pedido da família Irwin. Em 2016, uma estátua de bronze dele foi inaugurada perto da entrada do zoológico de Point Defiance, em Tacoma. Ela copia uma foto do Ivan segurando uma flor de magnólia, tirada logo depois que ele chegou a Atlanta. Na inauguração, debaixo de chuva, estavam juntos o Larry, o menino que dormiu ao lado da jaula, e a Jodi, a tratadora dos últimos anos.",
+    "visual": "Foto do Ivan com a magnólia (1995). Estátua em Point Defiance. Memorial do Ivan no Zoo Atlanta. Linha do tempo fechando em 2016.",
     "assets": [
+     "h6",
+     "h7",
      "f2",
      "f3",
      "p3"
@@ -150,7 +164,7 @@
    },
    {
     "id": "c10",
-    "t": "5:13",
+    "t": "7:09",
     "title": "Fechamento",
     "narr": "O que mais me pega nessa história não é a jaula. É que muita gente amava o Ivan de verdade. Gente que atravessava o estado para ver o gorila do shopping. E foi justamente esse amor que deixou ele lá por tanto tempo. Amar não é a mesma coisa que entender do que o outro precisa. O Ivan precisou de 27 anos para alguém perceber a diferença.",
     "visual": "Volta a foto do Ivan em 2009, em silêncio. Fade para o logo CWS.",
@@ -396,6 +410,116 @@
     "credit": "A definir",
     "use": "Vídeo inteiro",
     "cost": "Assinatura mensal"
+   },
+   {
+    "id": "h6",
+    "kind": "foto histórica",
+    "title": "Ivan segurando uma flor de magnólia no Zoo Atlanta (1995) — seu pin do Pinterest",
+    "source": "Pinterest (repostagem). Original provável: Dean Koepfler / The News Tribune",
+    "url": "https://br.pinterest.com/pin/199073245999686033/",
+    "license": "Licenciar com o The News Tribune (McClatchy). Confirmar antes se a foto do pin é mesmo o Ivan",
+    "credit": "Dean Koepfler / The News Tribune (a confirmar)",
+    "use": "Cena 9 (a foto que virou a estátua). Forte candidata a capa",
+    "cost": "Pago (a orçar)"
+   },
+   {
+    "id": "h7",
+    "kind": "foto",
+    "title": "Estátua do Ivan em Point Defiance — seu pin do Pinterest",
+    "source": "Pinterest, foto pessoal de Lani Crittenden",
+    "url": "https://br.pinterest.com/pin/398568635756416085/",
+    "license": "Pedir permissão à autora, ou usar outra foto com licença livre",
+    "credit": "Lani Crittenden",
+    "use": "Cena 9",
+    "cost": "Grátis se ela autorizar"
+   },
+   {
+    "id": "x1",
+    "kind": "não usar",
+    "title": "Gorila idoso com a mão na boca — seu pin do Pinterest",
+    "source": "Pinterest, sem fonte original",
+    "url": "https://br.pinterest.com/pin/149463281359012563/",
+    "license": "Não dá para confirmar que é o Ivan nem quem fotografou",
+    "credit": "Desconhecido",
+    "use": "Não usar como foto do Ivan",
+    "cost": "—"
+   },
+   {
+    "id": "h8",
+    "kind": "foto histórica",
+    "title": "Pinturas originais do Ivan (coleção de Joyce Barr, ex-tratadora)",
+    "source": "Joyce Barr (acervo pessoal, exposto na Key Center Library em 2016)",
+    "url": "https://keypennews.org/stories/kc-library-celebrates-ivan-the-gorillas-artwork,1689",
+    "license": "Pedir permissão para fotografar ou usar",
+    "credit": "Acervo Joyce Barr",
+    "use": "Cena 5",
+    "cost": "A combinar"
+   },
+   {
+    "id": "v4",
+    "kind": "vídeo",
+    "title": "Filmes caseiros da família Johnston com o Ivan bebê (1964–1967)",
+    "source": "Larry Johnston, exibidos pela KING 5",
+    "url": "https://king5.com/article/features/ivan-gorilla-home-movies-tacoma/281-2687f8ec-137e-413c-9817-279d36730718",
+    "license": "Licenciar com Larry Johnston e a KING 5",
+    "credit": "Família Johnston / KING 5",
+    "use": "Cena 4 (o material mais raro do vídeo)",
+    "cost": "A combinar"
+   },
+   {
+    "id": "v5",
+    "kind": "vídeo",
+    "title": "Episódio da série Daktari com o Ivan filhote",
+    "source": "Série de TV americana (anos 1960)",
+    "url": "",
+    "license": "A verificar: qual episódio e quem tem os direitos",
+    "credit": "A verificar",
+    "use": "Cena 4 (só se for confirmado e licenciado)",
+    "cost": "Pago (a orçar)"
+   },
+   {
+    "id": "e1",
+    "kind": "entrevista",
+    "title": "Larry Johnston — cresceu com o Ivan, dormiu ao lado da jaula",
+    "source": "Contato a buscar (KING 5 pode intermediar)",
+    "url": "",
+    "license": "Entrevista própria por vídeo, com autorização de uso",
+    "credit": "Larry Johnston",
+    "use": "Cenas 4, 5 e 9",
+    "cost": "Grátis"
+   },
+   {
+    "id": "e2",
+    "kind": "entrevista",
+    "title": "Joyce Barr — tratadora no B&I, guarda as pinturas",
+    "source": "Contato a buscar (Key Center Library / Key Peninsula News)",
+    "url": "",
+    "license": "Entrevista própria, com autorização de uso",
+    "credit": "Joyce Barr",
+    "use": "Cenas 5 e 8",
+    "cost": "Grátis"
+   },
+   {
+    "id": "e3",
+    "kind": "entrevista",
+    "title": "Jodi Carrigan — tratadora principal no Zoo Atlanta, hoje curadora de primatas",
+    "source": "Zoo Atlanta (assessoria de imprensa)",
+    "url": "https://zooatlanta.org/",
+    "license": "Entrevista própria, com autorização de uso",
+    "credit": "Jodi Carrigan / Zoo Atlanta",
+    "use": "Cenas 8 e 9",
+    "cost": "Grátis"
+   },
+   {
+    "id": "e4",
+    "kind": "entrevista",
+    "title": "Lisa Wathne — 7 anos na campanha da PAWS",
+    "source": "PAWS",
+    "url": "https://www.paws.org/",
+    "license": "Entrevista própria, com autorização de uso",
+    "credit": "Lisa Wathne",
+    "use": "Cena 6",
+    "cost": "Grátis"
    }
   ],
   "cover": "capas/ivan.jpg"
