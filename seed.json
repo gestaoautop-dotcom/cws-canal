@@ -1,0 +1,71 @@
+[
+  {
+    "id": "ivan",
+    "title": "Ivan: a história real do gorila que passou 27 anos dentro de uma loja",
+    "thumb": "27 ANOS SEM CÉU",
+    "hue": 150,
+    "format": "Minidocumentário",
+    "duration": "8–12 min",
+    "category": "Histórias reais",
+    "source": "Caroline",
+    "status": "pending",
+    "summary": "O filme é quase todo ficção. O episódio separa o que aconteceu do que foi inventado e chega à pergunta central: dá para amar um animal sem entender do que ele precisa?",
+    "sections": [
+      {"h": "Origem da curiosidade", "t": "Assisti à história de Ivan em streaming, adorei e fui atrás de descobrir o que realmente aconteceu."},
+      {"h": "Abertura (rascunho)", "t": "Sabe quando você termina um filme e não consegue parar de pensar na história? Foi o que aconteceu comigo com o Ivan. Óbvio que não me contentei com o filme. Eu precisava saber o que tinha acontecido de verdade com aquele gorila. E quanto mais eu pesquisava, mais me perguntava como tanta gente conseguiu amar um animal sem perceber o que estava fazendo com ele. Deixa eu te contar."},
+      {"h": "Estrutura", "t": "1. Gancho: terminei o filme e precisava saber o que era real.\n2. Origem: nascido por volta de 1962 no atual Congo; capturado bebê e vendido em 1964 com uma fêmea, que morreu pouco depois.\n3. A família: criado como um \"filho\" na casa do gerente do pet shop, até ficar grande demais.\n4. A jaula: desde março de 1967, recinto de cerca de 4,3 × 4,3 m no B&I Circus Store, com TV, pneu e barra.\n5. A virada: PAWS começa a campanha em 1987; documentário The Urban Gorilla (1991) o compara a Willie B.\n6. A saída: 1994, B&I em crise cede Ivan ao Woodland Park Zoo, que o empresta ao Zoo Atlanta (outubro de 1994).\n7. O céu: primavera de 1995, primeira vez ao ar livre. Convive com fêmeas, nunca se integra de verdade; cria laços com os tratadores.\n8. Fim e legado: morre em 20 de agosto de 2012, aos 50 anos, sob anestesia para um exame. Cinzas voltam a Tacoma; estátua em 2016.\n9. Fechamento: a diferença entre amar e compreender."},
+      {"h": "Checagem de fatos", "t": "• \"16/03/1995 pisou na grama\": Zoo Atlanta diz só primavera de 1995. Não usar a data exata.\n• Morte: Zoo Atlanta diz 20/08/2012; Wikipédia diz 21/08 (dia do anúncio). Usar 20.\n• A fêmea que veio com ele: PAWS diz irmã (Burma); outras fontes, Coco, \"presumivelmente não irmã\". Narrar como \"uma fêmea\".\n• 27 anos na loja (1967–1994): confirmado."},
+      {"h": "Proposta visual", "t": "Paleta fria e dessaturada no ato da loja, abrindo para verde e luz natural em Atlanta. Planta baixa animada da jaula em escala real. Linha do tempo minimalista recorrente. Nada de gorila gerado por IA passado como foto."},
+      {"h": "Fontes", "t": "Primárias: Zoo Atlanta (zooatlanta.org/ivan), PAWS (paws.org).\nApoio: HistoryLink.org, Seattle Times, AJC, NPR (Barbara J. King, 2012)."},
+      {"h": "Decisões pendentes", "t": "• Narração com a sua voz ou voz sintética autorizada?\n• Pedir autorização de imagens ao Zoo Atlanta e à PAWS?"}
+    ]
+  },
+  {
+    "id": "willie-b",
+    "title": "Willie B.: o gorila que reaprendeu a ser gorila",
+    "thumb": "DEPOIS DE 27 ANOS, A GRAMA",
+    "hue": 95,
+    "format": "Minidocumentário",
+    "duration": "6–10 min",
+    "category": "Animais",
+    "source": "Radar",
+    "status": "radar",
+    "summary": "O gorila que aparece no documentário que mudou o destino do Ivan. Viveu décadas sozinho num recinto fechado em Atlanta antes de ganhar um habitat ao ar livre.",
+    "sections": [
+      {"h": "Por que você provavelmente gostaria", "t": "É a outra metade da história do Ivan: o caso que serviu de prova de que dava para mudar. Pode virar continuação natural do episódio 1."},
+      {"h": "Status da pesquisa", "t": "Ainda não verificado. Se aprovar, a pesquisa completa começa e volta como proposta editorial."}
+    ]
+  },
+  {
+    "id": "chicago-rio",
+    "title": "A cidade que fez um rio correr ao contrário",
+    "thumb": "O RIO VIROU",
+    "hue": 210,
+    "format": "Explicativo",
+    "duration": "8–10 min",
+    "category": "Cidades",
+    "source": "Radar",
+    "status": "radar",
+    "summary": "Em 1900, Chicago inverteu o curso do rio que atravessa a cidade para afastar o esgoto do lago de onde tirava água potável.",
+    "sections": [
+      {"h": "Por que você provavelmente gostaria", "t": "Engenharia, cidade e uma decisão com consequências até hoje. Pergunta simples com resposta surpreendente."},
+      {"h": "Status da pesquisa", "t": "Ainda não verificado. Se aprovar, a pesquisa completa começa e volta como proposta editorial."}
+    ]
+  },
+  {
+    "id": "polvo",
+    "title": "Por que o polvo tem três corações?",
+    "thumb": "3 CORAÇÕES",
+    "hue": 330,
+    "format": "Curiosidade curta",
+    "duration": "4–6 min",
+    "category": "Animais",
+    "source": "Radar",
+    "status": "radar",
+    "summary": "Dois corações bombeiam sangue pelas brânquias e um pelo resto do corpo. E o sangue é azul. O que isso diz sobre como ele vive?",
+    "sections": [
+      {"h": "Por que você provavelmente gostaria", "t": "Inteligência e comportamento animal, com uma pergunta que parece boba e não é. Bom candidato a Short também."},
+      {"h": "Status da pesquisa", "t": "Ainda não verificado. Se aprovar, a pesquisa completa começa e volta como proposta editorial."}
+    ]
+  }
+]
