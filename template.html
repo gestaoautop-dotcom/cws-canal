@@ -49,7 +49,13 @@ main{flex:1;min-width:0;padding:0 24px 40px}
 .meta h3{font-size:16px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .meta p{color:var(--fg2);font-size:13px;margin-top:4px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
-.s-pending{background:var(--warn)}.s-radar{background:#1c62b9}.s-approved{background:var(--ok)}.s-rejected{background:var(--no)}.s-refine,.s-fix{background:#8a4fff}
+.s-pending{background:var(--warn)}.s-radar{background:#1c62b9}.s-approved{background:var(--ok)}.s-rejected{background:var(--no)}.s-refine,.s-fix{background:#8a4fff}.s-production{background:#d97757}
+.pill.prod,.pill.prod:hover{background:var(--acc);color:#fff}.pill.prod:hover{filter:brightness(1.08)}.pill.prod:disabled{background:var(--bg2);color:var(--fg2);opacity:1}
+.pk h4{margin:18px 0 6px;font-size:15px;display:flex;align-items:center;gap:8px}.pk .mail .sh button,.pk h4 button{margin-left:auto;flex:none;font-size:12px;font-weight:600;padding:4px 10px;border-radius:14px;background:var(--bg3)}
+.pk .box{background:var(--bg2);border-radius:var(--r);padding:12px;font-size:14px;white-space:pre-line;line-height:1.55}
+.pk .shot{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.pk .shot small{color:var(--fg2)}
+.pk .mail{background:var(--bg2);border-radius:var(--r);padding:12px;margin-top:8px;font-size:14px}.pk .mail p{white-space:pre-line;margin-top:6px;color:var(--fg2)}
+.pk ul{padding-left:20px;font-size:14px}.pk li{margin:4px 0}
 .empty{padding:60px 0;text-align:center;color:var(--fg2)}
 /* watch */
 .watch{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;padding-top:20px;max-width:1700px}
@@ -154,19 +160,19 @@ main{flex:1;min-width:0;padding:0 24px 40px}
 <script>
 const SEED = __SEED__;
 const I18N = {
- pt:{tProp:"Proposta",tScript:"Roteiro",tAssets:"Materiais",progress:"Materiais",visual:"Na tela:",aUse:"Uso:",aLic:"Licença:",aSrc:"Fonte:",open:"abrir",rating:"Sua nota",send:"Enviar ajuste",adjusting:"Claude está aplicando o ajuste…",revised:"Claude ajustou",rev:"Ajuste aplicado. Nova versão para aprovação.",noAdj:"No modo prévia offline o ajuste automático não roda; a nota foi salva.",adjErr:"Não consegui aplicar o ajuste agora. A nota ficou salva.",rated:"Nota",notePh:"Observação ou ajuste (o Claude aplica e gera nova versão)…",loading:"Carregando…",tag:"Estúdio",new:"Nova ideia",search:"Pesquisar ideias",home:"Início",queue:"Para aprovar",approved:"Aprovadas",radar:"Radar",history:"Histórico",all:"Todas",
+ pt:{produce:"Produzir",producing:"Claude está montando a produção…",st_production:"Em produção",tProd:"Produção",needApprove:"Aprove a ideia antes de produzir.",prodDone:"Pacote de produção pronto.",prodErr:"Não consegui montar a produção agora. Tente de novo.",copy:"Copiar",copied:"Copiado",pTele:"Texto para gravar",pShots:"Plano de cenas",pMail:"Pedidos de autorização",pYt:"YouTube",pShorts:"Shorts",pCheck:"Checklist",redo:"Refazer produção",tProp:"Proposta",tScript:"Roteiro",tAssets:"Materiais",progress:"Materiais",visual:"Na tela:",aUse:"Uso:",aLic:"Licença:",aSrc:"Fonte:",open:"abrir",rating:"Sua nota",send:"Enviar ajuste",adjusting:"Claude está aplicando o ajuste…",revised:"Claude ajustou",rev:"Ajuste aplicado. Nova versão para aprovação.",noAdj:"No modo prévia offline o ajuste automático não roda; a nota foi salva.",adjErr:"Não consegui aplicar o ajuste agora. A nota ficou salva.",rated:"Nota",notePh:"Observação ou ajuste (o Claude aplica e gera nova versão)…",loading:"Carregando…",tag:"Estúdio",new:"Nova ideia",search:"Pesquisar ideias",home:"Início",queue:"Para aprovar",approved:"Aprovadas",radar:"Radar",history:"Histórico",all:"Todas",
   pending:"Aguardando",refine:"Refinar",fix:"Correção",rejected:"Rejeitadas",st_pending:"Aguardando aprovação",st_radar:"Sugestão do radar",st_approved:"Aprovada",st_rejected:"Rejeitada",st_refine:"Em refinamento",st_fix:"Em correção",
   approve:"Aprovar",reject:"Rejeitar",fixA:"Corrigir",refineA:"Refinar",undo:"Desfazer",more:"…mais",less:"Mostrar menos",notes:"Decisões e notas",
   noPreview:"Prévia do vídeo ainda não produzida",empty:"Nada por aqui ainda.",nTitle:"Título ou pergunta",nOrigin:"De onde veio a curiosidade?",nLink:"Link (opcional)",nCat:"Categoria",cancel:"Cancelar",save:"Enviar ideia",
   sent:"Ideia enviada. A proposta editorial volta para aprovação.",done:"Registrado",needNote:"Escreva o que mudar antes de enviar.",token:"Código de acesso do estúdio",enter:"Entrar",demo:"Modo prévia: as decisões ficam só neste navegador.",
   by:"Proposta do Claude",byR:"Radar de curiosidades",up:"Próximas",v:"versão",you:"Você",ago:"",origin:"Curiosidade da Caroline",ideas:"ideias"},
- en:{tProp:"Proposal",tScript:"Script",tAssets:"Materials",progress:"Materials",visual:"On screen:",aUse:"Use:",aLic:"License:",aSrc:"Source:",open:"open",rating:"Your rating",send:"Send adjustment",adjusting:"Claude is applying the adjustment…",revised:"Claude revised",rev:"Adjustment applied. New version awaiting approval.",noAdj:"In offline preview, automatic adjustment doesn't run; the note was saved.",adjErr:"Couldn't apply the adjustment now. The note was saved.",rated:"Rating",notePh:"Note or adjustment (Claude applies it and makes a new version)…",loading:"Loading…",tag:"Studio",new:"New idea",search:"Search ideas",home:"Home",queue:"To approve",approved:"Approved",radar:"Radar",history:"History",all:"All",
+ en:{produce:"Produce",producing:"Claude is putting the production together…",st_production:"In production",tProd:"Production",needApprove:"Approve the idea before producing.",prodDone:"Production package ready.",prodErr:"Couldn't build the production now. Try again.",copy:"Copy",copied:"Copied",pTele:"Script to record",pShots:"Shot list",pMail:"Permission requests",pYt:"YouTube",pShorts:"Shorts",pCheck:"Checklist",redo:"Redo production",tProp:"Proposal",tScript:"Script",tAssets:"Materials",progress:"Materials",visual:"On screen:",aUse:"Use:",aLic:"License:",aSrc:"Source:",open:"open",rating:"Your rating",send:"Send adjustment",adjusting:"Claude is applying the adjustment…",revised:"Claude revised",rev:"Adjustment applied. New version awaiting approval.",noAdj:"In offline preview, automatic adjustment doesn't run; the note was saved.",adjErr:"Couldn't apply the adjustment now. The note was saved.",rated:"Rating",notePh:"Note or adjustment (Claude applies it and makes a new version)…",loading:"Loading…",tag:"Studio",new:"New idea",search:"Search ideas",home:"Home",queue:"To approve",approved:"Approved",radar:"Radar",history:"History",all:"All",
   pending:"Waiting",refine:"Refine",fix:"Fix",rejected:"Rejected",st_pending:"Awaiting approval",st_radar:"Radar suggestion",st_approved:"Approved",st_rejected:"Rejected",st_refine:"Being refined",st_fix:"Being fixed",
   approve:"Approve",reject:"Reject",fixA:"Fix",refineA:"Refine",undo:"Undo",more:"…more",less:"Show less",notes:"Decisions and notes",
   noPreview:"Video preview not produced yet",empty:"Nothing here yet.",nTitle:"Title or question",nOrigin:"Where did the curiosity come from?",nLink:"Link (optional)",nCat:"Category",cancel:"Cancel",save:"Send idea",
   sent:"Idea sent. The editorial proposal will come back for approval.",done:"Saved",needNote:"Write what to change before sending.",token:"Studio access code",enter:"Enter",demo:"Preview mode: decisions stay in this browser only.",
   by:"Claude's proposal",byR:"Curiosity radar",up:"Up next",v:"version",you:"You",origin:"Caroline's curiosity",ideas:"ideas"},
- es:{tProp:"Propuesta",tScript:"Guion",tAssets:"Materiales",progress:"Materiales",visual:"En pantalla:",aUse:"Uso:",aLic:"Licencia:",aSrc:"Fuente:",open:"abrir",rating:"Tu nota",send:"Enviar ajuste",adjusting:"Claude está aplicando el ajuste…",revised:"Claude ajustó",rev:"Ajuste aplicado. Nueva versión para aprobación.",noAdj:"En la vista previa sin conexión el ajuste automático no corre; la nota quedó guardada.",adjErr:"No pude aplicar el ajuste ahora. La nota quedó guardada.",rated:"Nota",notePh:"Observación o ajuste (Claude lo aplica y crea una nueva versión)…",loading:"Cargando…",tag:"Estudio",new:"Nueva idea",search:"Buscar ideas",home:"Inicio",queue:"Para aprobar",approved:"Aprobadas",radar:"Radar",history:"Historial",all:"Todas",
+ es:{produce:"Producir",producing:"Claude está armando la producción…",st_production:"En producción",tProd:"Producción",needApprove:"Aprueba la idea antes de producir.",prodDone:"Paquete de producción listo.",prodErr:"No pude armar la producción ahora. Inténtalo de nuevo.",copy:"Copiar",copied:"Copiado",pTele:"Texto para grabar",pShots:"Plan de escenas",pMail:"Pedidos de autorización",pYt:"YouTube",pShorts:"Shorts",pCheck:"Checklist",redo:"Rehacer producción",tProp:"Propuesta",tScript:"Guion",tAssets:"Materiales",progress:"Materiales",visual:"En pantalla:",aUse:"Uso:",aLic:"Licencia:",aSrc:"Fuente:",open:"abrir",rating:"Tu nota",send:"Enviar ajuste",adjusting:"Claude está aplicando el ajuste…",revised:"Claude ajustó",rev:"Ajuste aplicado. Nueva versión para aprobación.",noAdj:"En la vista previa sin conexión el ajuste automático no corre; la nota quedó guardada.",adjErr:"No pude aplicar el ajuste ahora. La nota quedó guardada.",rated:"Nota",notePh:"Observación o ajuste (Claude lo aplica y crea una nueva versión)…",loading:"Cargando…",tag:"Estudio",new:"Nueva idea",search:"Buscar ideas",home:"Inicio",queue:"Para aprobar",approved:"Aprobadas",radar:"Radar",history:"Historial",all:"Todas",
   pending:"En espera",refine:"Refinar",fix:"Corrección",rejected:"Rechazadas",st_pending:"Esperando aprobación",st_radar:"Sugerencia del radar",st_approved:"Aprobada",st_rejected:"Rechazada",st_refine:"En refinamiento",st_fix:"En corrección",
   approve:"Aprobar",reject:"Rechazar",fixA:"Corregir",refineA:"Refinar",undo:"Deshacer",more:"…más",less:"Mostrar menos",notes:"Decisiones y notas",
   noPreview:"Vista previa del video aún no producida",empty:"Nada por aquí todavía.",nTitle:"Título o pregunta",nOrigin:"¿De dónde vino la curiosidad?",nLink:"Enlace (opcional)",nCat:"Categoría",cancel:"Cancelar",save:"Enviar idea",
@@ -302,7 +308,7 @@ function renderNav(){const [r]=route();const cnt={queue:ideas.filter(i=>["pendin
 function listFor(r){let l=[...ideas];
  if(r==="queue")l=l.filter(i=>["pending","fix","refine"].includes(i.status));
  if(r==="radar")l=l.filter(i=>i.status==="radar");
- if(r==="approved")l=l.filter(i=>i.status==="approved");
+ if(r==="approved")l=l.filter(i=>i.status==="approved"||i.status==="production");
  if(filter!=="all")l=l.filter(i=>i.category===filter);
  if(q){const s=q.toLowerCase();l=l.filter(i=>(i.title+" "+i.summary+" "+i.category).toLowerCase().includes(s))}
  return l}
@@ -315,7 +321,7 @@ function renderList(r){
  document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filter=b.dataset.c;render()});
  document.querySelectorAll(".card").forEach(c=>c.onclick=()=>go("watch/"+c.dataset.id));
 }
-const evLabel=e=>e.action==="revision"?T("revised"):e.action==="rate"?T("rated")+" "+"★".repeat(e.value||0):T({approve:"approve",reject:"reject",fix:"fixA",refine:"refineA"}[e.action]||"notes");
+const evLabel=e=>e.action==="produce"?"🎬 "+T("produce"):e.action==="revision"?T("revised"):e.action==="rate"?T("rated")+" "+"★".repeat(e.value||0):T({approve:"approve",reject:"reject",fix:"fixA",refine:"refineA"}[e.action]||"notes");
 const evRow=(e,withTitle)=>{const it=ideas.find(i=>i.id===e.idea_id),rev=e.action==="revision";
  return`<div class="ev ${rev?"rev":""}" ${withTitle?`style="cursor:pointer" data-id="${esc(e.idea_id)}"`:""}><div class="av" style="background:var(--acc)">${rev?"✦":"CW"}</div><div><small>${rev?"Claude":T("you")} · ${esc(evLabel(e))} · ${when(e.created_at)} · ${T("v")} ${e.version}</small><p>${withTitle?`<b>${esc(it?.title||e.idea_id)}</b>${e.note?"\n":""}`:""}${esc(e.note||"")}</p></div></div>`};
 const starTxt=n=>n?`<span class="rate">${"★".repeat(n)}</span>`:"";
@@ -327,8 +333,55 @@ function renderHistory(){
 let lastWatch=null,descOpen=false,wtab="prop";
 const marks=it=>it.marks||{};
 const markBtns=(it,k)=>{const m=marks(it)[k];return`<span class="mk"><button data-m="${esc(k)}" data-v="ok" class="${m==="ok"?"on ok":""}" aria-label="${T("approve")}">✓</button><button data-m="${esc(k)}" data-v="no" class="${m==="no"?"on no":""}" aria-label="${T("reject")}">✕</button></span>`};
-function tabsHtml(it){if(!it.script&&!it.assets)return"";const A=it.assets||[],M=marks(it),ok=A.filter(a=>M[a.id]==="ok").length,no=A.filter(a=>M[a.id]==="no").length;
- return`<div class="wtabs">${[["prop",T("tProp")],["script",T("tScript")+" · "+(it.script||[]).length],["assets",T("tAssets")+" · "+A.length]].map(([k,l])=>`<button class="chip ${wtab===k?"on":""}" data-tab="${k}">${l}</button>`).join("")}</div>
+let busyMsg="";
+const copyBtn=k=>`<button data-copy="${k}">${T("copy")}</button>`;
+function prodHtml(it){const P=it.production||{},A=Object.fromEntries((it.assets||[]).map(a=>[a.id,a]));
+ return`<div class="pk"><h4>${T("pTele")}${copyBtn("tele")}</h4><div class="box">${esc(P.teleprompter||"")}</div>
+ <h4>${T("pShots")} · ${(P.shots||[]).length}</h4>${(P.shots||[]).map(x=>`<div class="shot"><span class="tm">${esc(x.t)}</span><div>${esc(x.visual)}<br><small>${esc(x.dur?x.dur+" s":"")}${x.motion?" · "+esc(x.motion):""}${x.asset&&A[x.asset]?" · "+esc(x.asset.toUpperCase())+" "+esc(A[x.asset].title.slice(0,40)):""}</small></div></div>`).join("")}
+ ${(P.emails||[]).length?`<h4>${T("pMail")} · ${P.emails.length}</h4>${P.emails.map((m,k)=>`<div class="mail"><div class="sh"><b>${esc(m.to)}</b>${copyBtn("mail"+k)}</div><small>${esc(m.subject)}</small><p>${esc(m.body)}</p></div>`).join("")}`:""}
+ <h4>${T("pYt")}${copyBtn("yt")}</h4><div class="box"><b>${esc(P.youtube?.title||"")}</b>\n\n${esc(P.youtube?.description||"")}\n\n${esc((P.youtube?.tags||[]).join(", "))}</div>
+ <h4>${T("pShorts")} · ${(P.shorts||[]).length}</h4>${(P.shorts||[]).map(x=>`<div class="mail"><b>${esc(x.title)}</b><small> · ${esc(x.hook)}</small><p>${esc(x.text)}</p></div>`).join("")}
+ <h4>${T("pCheck")}</h4><ul>${(P.checklist||[]).map(c=>`<li>${esc(c)}</li>`).join("")}</ul></div>`}
+function copyText(it,k){const P=it.production||{};if(k==="tele")return P.teleprompter||"";if(k==="yt")return[P.youtube?.title,P.youtube?.description,(P.youtube?.tags||[]).join(", ")].join("\n\n");
+ const m=(P.emails||[])[+k.slice(4)];return m?`${m.subject}\n\n${m.body}`:""}
+function prodPrompt(it){const M=marks(it);const assets=(it.assets||[]).filter(a=>M[a.id]!=="no").map(a=>({id:a.id,kind:a.kind,title:a.title,source:a.source,license:a.license,credit:a.credit,url:a.url,aprovado:M[a.id]==="ok"}));
+ const scr=(it.script||[]).filter(c=>M["s:"+c.id]!=="no").map(c=>({id:c.id,t:c.t,title:c.title,narr:c.narr,visual:c.visual,assets:c.assets}));
+ return `Você é a produtora do canal de YouTube CWS, um canal de curiosidade autoral da Caroline Wilhelm Schimitez. A ideia abaixo foi aprovada. Monte o pacote de produção para ela gravar e editar.
+
+Regras:
+- Não invente fatos, datas, números nem falas de ninguém. Use só o que está na proposta e no roteiro. O que não puder confirmar, marque "(a verificar)".
+- Não invente opiniões ou experiências da Caroline.
+- Materiais marcados como recusados já foram tirados da lista. Não use material da Disney.
+- Português do Brasil, tom natural, sem sensacionalismo. Os e-mails de autorização vão em inglês, curtos e educados, assinados "Caroline Wilhelm Schimitez — CWS (YouTube)", explicando que é um minidocumentário educativo.
+${scr.length?"":"- A ideia ainda não tem roteiro: escreva também um roteiro curto (chave script), com cenas {id,t,title,narr,visual,assets:[]}.\n"}
+Ideia: ${JSON.stringify({title:it.title,format:it.format,duration:it.duration,summary:it.summary,sections:it.sections})}
+Roteiro aprovado: ${JSON.stringify(scr)}
+Materiais: ${JSON.stringify(assets)}
+
+Responda somente com um objeto JSON com as chaves:
+teleprompter (texto final da narração para ler, com [pausa] onde respirar e [cena N] no início de cada cena),
+shots (lista ordenada de {t, dur (segundos), visual, asset (id do material ou ""), motion (movimento de câmera ou animação)}),
+emails (um por material que precisa de autorização ou licença: {to, subject, body, asset}),
+youtube ({title até 70 caracteres, description com resumo, capítulos com tempo, fontes e créditos das imagens com licença, tags: lista de até 15}),
+shorts (3 ideias de 30 a 50 segundos: {title, hook, text}),
+checklist (lista de passos que faltam para publicar)${scr.length?"":", script"}.`}
+function cleanProd(r){const S=(v,n)=>typeof v==="string"?v.slice(0,n):"";const L=(v,n)=>Array.isArray(v)?v.slice(0,n):[];
+ return{teleprompter:S(r.teleprompter,20000),shots:L(r.shots,80).map(x=>({t:S(x.t,10),dur:+x.dur||0,visual:S(x.visual,400),asset:S(x.asset,10),motion:S(x.motion,200)})),
+ emails:L(r.emails,20).map(m=>({to:S(m.to,200),subject:S(m.subject,200),body:S(m.body,4000),asset:S(m.asset,10)})),
+ youtube:{title:S(r.youtube?.title,100),description:S(r.youtube?.description,5000),tags:L(r.youtube?.tags,15).map(t=>S(t,40))},
+ shorts:L(r.shorts,5).map(x=>({title:S(x.title,100),hook:S(x.hook,200),text:S(x.text,2000)})),checklist:L(r.checklist,30).map(c=>S(c,300)),created_at:Date.now()}}
+async function produce(id){const it=ideas.find(x=>x.id===id);
+ if(!["approved","production"].includes(it.status)){toast(T("needApprove"));return}
+ if(MODE!=="art"||!SAMPLE){toast(T("noAdj"));return}
+ busy=id;busyMsg=T("producing");render();
+ try{const r=await SAMPLE.json(prodPrompt(it),{modelTier:"complex"});const P=cleanProd(r||{});
+  const pt={production:P,status:"production"};
+  if(!(it.script||[]).length&&Array.isArray(r?.script))pt.script=r.script.slice(0,30).map((c,k)=>({id:String(c.id||"c"+(k+1)).slice(0,20),t:String(c.t||""),title:String(c.title||"").slice(0,120),narr:String(c.narr||"").slice(0,4000),visual:String(c.visual||"").slice(0,1000),assets:[]}));
+  await patchIdea(id,pt);await logEvent({idea_id:id,action:"produce",note:T("prodDone"),version:it.version||1});wtab="prod";toast(T("prodDone"))}
+ catch(e){toast(T("prodErr"))}
+ finally{busy=null;busyMsg="";render()}}
+function tabsHtml(it){if(!it.script&&!it.assets&&!it.production)return"";const A=it.assets||[],M=marks(it),ok=A.filter(a=>M[a.id]==="ok").length,no=A.filter(a=>M[a.id]==="no").length;
+ return`<div class="wtabs">${[["prop",T("tProp")],["script",T("tScript")+" · "+(it.script||[]).length],["assets",T("tAssets")+" · "+A.length],...(it.production?[["prod","🎬 "+T("tProd")]]:[])].map(([k,l])=>`<button class="chip ${wtab===k?"on":""}" data-tab="${k}">${l}</button>`).join("")}</div>
  ${A.length?`<p class="prog">${T("progress")}: <b>${ok}</b> ✓ · <b>${no}</b> ✕ · <b>${A.length-ok-no}</b> ${T("pending").toLowerCase()}</p>`:""}`}
 function scriptHtml(it){const A=Object.fromEntries((it.assets||[]).map(a=>[a.id,a]));
  return`<div class="scenes">${(it.script||[]).map(c=>`<div class="scene"><div class="sh"><span class="tm">${esc(c.t)}</span><b>${esc(c.title)}</b>${markBtns(it,"s:"+c.id)}</div>
@@ -351,14 +404,15 @@ function renderWatch(id){
  <button class="pill ${it.status==="approved"?"ok":""}" data-a="approve" ${isBusy?"disabled":""}>👍 ${T("approve")}</button>
  <button class="pill" data-a="fix" ${isBusy?"disabled":""}>✎ ${T("fixA")}</button>
  <button class="pill" data-a="refine" ${isBusy?"disabled":""}>✦ ${T("refineA")}</button>
- <button class="pill no" data-a="reject" ${isBusy?"disabled":""}>👎 ${T("reject")}</button></div>
+ <button class="pill no" data-a="reject" ${isBusy?"disabled":""}>👎 ${T("reject")}</button>
+ <button class="pill prod" id="prod" ${isBusy||!["approved","production"].includes(it.status)?"disabled":""} title="${["approved","production"].includes(it.status)?"":T("needApprove")}">🎬 ${it.production?T("redo"):T("produce")}</button></div>
  <div class="stars" role="radiogroup" aria-label="${T("rating")}">${[1,2,3,4,5].map(n=>`<button class="${n<=r?"on":""}" data-s="${n}" aria-label="${n}">★</button>`).join("")}<span>${T("rating")}${r?": "+r+"/5":""}</span></div>
- ${isBusy?`<div class="busy"><i></i>${T("adjusting")}</div>`:""}
+ ${isBusy?`<div class="busy"><i></i>${busyMsg||T("adjusting")}</div>`:""}
  ${tabsHtml(it)}
  <div ${wtab!=="prop"?"hidden":""} class="desc ${descOpen?"":"clip"}" id="desc"><div class="k">${esc(it.format)} · ${esc(it.duration)} · ${esc(it.category)}</div><div class="tx" style="margin-top:6px">${esc(it.summary)}</div>
  <div class="more">${S.map(s=>`<h4>${esc(s.h)}</h4><div class="tx">${esc(s.t)}</div>`).join("")}</div>
  ${S.length?`<button class="tog" id="tog">${descOpen?T("less"):T("more")}</button>`:""}</div>
- ${wtab==="script"?scriptHtml(it):""}${wtab==="assets"?assetsHtml(it):""}</div>
+ ${wtab==="script"?scriptHtml(it):""}${wtab==="prod"?prodHtml(it):""}${wtab==="assets"?assetsHtml(it):""}</div>
  <div class="cm"><h3>${T("notes")} · ${ev.length}</h3>
  <div class="cbox"><div class="av" style="background:var(--acc)">CW</div><textarea id="note" placeholder="${T("notePh")}"></textarea><button class="pill" id="send" ${isBusy?"disabled":""}>${T("send")}</button></div>
  ${ev.map(e=>evRow(e,false)).join("")}</div>
@@ -368,6 +422,8 @@ function renderWatch(id){
  $("#tog")&&($("#tog").onclick=()=>{descOpen=!descOpen;$("#desc").classList.toggle("clip",!descOpen);$("#tog").textContent=descOpen?T("less"):T("more")});
  document.querySelectorAll(".up").forEach(c=>c.onclick=()=>go("watch/"+c.dataset.id));
  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{wtab=b.dataset.tab;render()});
+ $("#prod")&&($("#prod").onclick=()=>produce(id));
+ document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(copyText(it,b.dataset.copy));b.textContent=T("copied")}catch(e){toast("—")}});
  document.querySelectorAll("[data-goa]").forEach(b=>b.onclick=()=>{wtab="assets";render();document.getElementById("as-"+b.dataset.goa)?.scrollIntoView({block:"center"})});
  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=async()=>{const k=b.dataset.m,v=b.dataset.v,M={...marks(it)};M[k]=M[k]===v?null:v;if(!M[k])delete M[k];
   try{await patchIdea(id,{marks:M});if(MODE!=="art")render()}catch(e){toast("Erro "+e.message)}});
