@@ -102,6 +102,19 @@ main{flex:1;min-width:0;padding:0 24px 40px}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .ev.rev .av{background:#d97757!important}
+.wtabs{display:flex;gap:8px;margin-top:14px;overflow-x:auto;scrollbar-width:none}
+.prog{font-size:13px;color:var(--fg2);margin:8px 0 0}
+.scene,.asset{background:var(--bg2);border-radius:var(--r);padding:12px;margin-top:10px}
+.sh,.ah{display:flex;align-items:center;gap:8px}.sh b,.ah b{flex:1;font-size:14px;line-height:1.3}
+.tm,.aid{font-size:12px;font-weight:700;background:var(--bg3);border-radius:4px;padding:2px 6px;flex:none}
+.nar{font-size:15px;margin:8px 0;line-height:1.5}.vis,.asset p{font-size:13px;color:var(--fg2);margin-top:4px}
+.vis span,.asset p span{font-weight:600;color:var(--fg)}
+.ach{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.achip{font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 8px;text-align:left}
+.achip.m-ok{border-color:var(--ok)}.achip.m-no{border-color:var(--no);text-decoration:line-through}
+.assets h4{margin:16px 0 0;font-size:13px;color:var(--fg2)}.assets h4::first-letter{text-transform:uppercase}
+.mk{display:flex;gap:4px;flex:none}.mk button{width:34px;height:34px;border-radius:50%;background:var(--bg3);font-weight:700}
+.mk button.on.ok{background:var(--ok);color:#fff}.mk button.on.no{background:var(--no);color:#fff}
+.asset a{color:#1c62b9;font-weight:600}
 .toast{position:fixed;left:16px;bottom:16px;background:var(--fg);color:var(--bg);padding:12px 16px;border-radius:8px;z-index:60;font-size:14px;max-width:calc(100% - 32px)}
 .demo{background:#1c62b9;color:#fff;font-size:12px;text-align:center;padding:4px}
 .bnav{display:none}
@@ -140,19 +153,19 @@ main{flex:1;min-width:0;padding:0 24px 40px}
 <script>
 const SEED = __SEED__;
 const I18N = {
- pt:{rating:"Sua nota",send:"Enviar ajuste",adjusting:"Claude está aplicando o ajuste…",revised:"Claude ajustou",rev:"Ajuste aplicado. Nova versão para aprovação.",noAdj:"No modo prévia offline o ajuste automático não roda; a nota foi salva.",adjErr:"Não consegui aplicar o ajuste agora. A nota ficou salva.",rated:"Nota",notePh:"Observação ou ajuste (o Claude aplica e gera nova versão)…",loading:"Carregando…",tag:"Estúdio",new:"Nova ideia",search:"Pesquisar ideias",home:"Início",queue:"Para aprovar",approved:"Aprovadas",radar:"Radar",history:"Histórico",all:"Todas",
+ pt:{tProp:"Proposta",tScript:"Roteiro",tAssets:"Materiais",progress:"Materiais",visual:"Na tela:",aUse:"Uso:",aLic:"Licença:",aSrc:"Fonte:",open:"abrir",rating:"Sua nota",send:"Enviar ajuste",adjusting:"Claude está aplicando o ajuste…",revised:"Claude ajustou",rev:"Ajuste aplicado. Nova versão para aprovação.",noAdj:"No modo prévia offline o ajuste automático não roda; a nota foi salva.",adjErr:"Não consegui aplicar o ajuste agora. A nota ficou salva.",rated:"Nota",notePh:"Observação ou ajuste (o Claude aplica e gera nova versão)…",loading:"Carregando…",tag:"Estúdio",new:"Nova ideia",search:"Pesquisar ideias",home:"Início",queue:"Para aprovar",approved:"Aprovadas",radar:"Radar",history:"Histórico",all:"Todas",
   pending:"Aguardando",refine:"Refinar",fix:"Correção",rejected:"Rejeitadas",st_pending:"Aguardando aprovação",st_radar:"Sugestão do radar",st_approved:"Aprovada",st_rejected:"Rejeitada",st_refine:"Em refinamento",st_fix:"Em correção",
   approve:"Aprovar",reject:"Rejeitar",fixA:"Corrigir",refineA:"Refinar",undo:"Desfazer",more:"…mais",less:"Mostrar menos",notes:"Decisões e notas",
   noPreview:"Prévia do vídeo ainda não produzida",empty:"Nada por aqui ainda.",nTitle:"Título ou pergunta",nOrigin:"De onde veio a curiosidade?",nLink:"Link (opcional)",nCat:"Categoria",cancel:"Cancelar",save:"Enviar ideia",
   sent:"Ideia enviada. A proposta editorial volta para aprovação.",done:"Registrado",needNote:"Escreva o que mudar antes de enviar.",token:"Código de acesso do estúdio",enter:"Entrar",demo:"Modo prévia: as decisões ficam só neste navegador.",
   by:"Proposta do Claude",byR:"Radar de curiosidades",up:"Próximas",v:"versão",you:"Você",ago:"",origin:"Curiosidade da Caroline",ideas:"ideias"},
- en:{rating:"Your rating",send:"Send adjustment",adjusting:"Claude is applying the adjustment…",revised:"Claude revised",rev:"Adjustment applied. New version awaiting approval.",noAdj:"In offline preview, automatic adjustment doesn't run; the note was saved.",adjErr:"Couldn't apply the adjustment now. The note was saved.",rated:"Rating",notePh:"Note or adjustment (Claude applies it and makes a new version)…",loading:"Loading…",tag:"Studio",new:"New idea",search:"Search ideas",home:"Home",queue:"To approve",approved:"Approved",radar:"Radar",history:"History",all:"All",
+ en:{tProp:"Proposal",tScript:"Script",tAssets:"Materials",progress:"Materials",visual:"On screen:",aUse:"Use:",aLic:"License:",aSrc:"Source:",open:"open",rating:"Your rating",send:"Send adjustment",adjusting:"Claude is applying the adjustment…",revised:"Claude revised",rev:"Adjustment applied. New version awaiting approval.",noAdj:"In offline preview, automatic adjustment doesn't run; the note was saved.",adjErr:"Couldn't apply the adjustment now. The note was saved.",rated:"Rating",notePh:"Note or adjustment (Claude applies it and makes a new version)…",loading:"Loading…",tag:"Studio",new:"New idea",search:"Search ideas",home:"Home",queue:"To approve",approved:"Approved",radar:"Radar",history:"History",all:"All",
   pending:"Waiting",refine:"Refine",fix:"Fix",rejected:"Rejected",st_pending:"Awaiting approval",st_radar:"Radar suggestion",st_approved:"Approved",st_rejected:"Rejected",st_refine:"Being refined",st_fix:"Being fixed",
   approve:"Approve",reject:"Reject",fixA:"Fix",refineA:"Refine",undo:"Undo",more:"…more",less:"Show less",notes:"Decisions and notes",
   noPreview:"Video preview not produced yet",empty:"Nothing here yet.",nTitle:"Title or question",nOrigin:"Where did the curiosity come from?",nLink:"Link (optional)",nCat:"Category",cancel:"Cancel",save:"Send idea",
   sent:"Idea sent. The editorial proposal will come back for approval.",done:"Saved",needNote:"Write what to change before sending.",token:"Studio access code",enter:"Enter",demo:"Preview mode: decisions stay in this browser only.",
   by:"Claude's proposal",byR:"Curiosity radar",up:"Up next",v:"version",you:"You",origin:"Caroline's curiosity",ideas:"ideas"},
- es:{rating:"Tu nota",send:"Enviar ajuste",adjusting:"Claude está aplicando el ajuste…",revised:"Claude ajustó",rev:"Ajuste aplicado. Nueva versión para aprobación.",noAdj:"En la vista previa sin conexión el ajuste automático no corre; la nota quedó guardada.",adjErr:"No pude aplicar el ajuste ahora. La nota quedó guardada.",rated:"Nota",notePh:"Observación o ajuste (Claude lo aplica y crea una nueva versión)…",loading:"Cargando…",tag:"Estudio",new:"Nueva idea",search:"Buscar ideas",home:"Inicio",queue:"Para aprobar",approved:"Aprobadas",radar:"Radar",history:"Historial",all:"Todas",
+ es:{tProp:"Propuesta",tScript:"Guion",tAssets:"Materiales",progress:"Materiales",visual:"En pantalla:",aUse:"Uso:",aLic:"Licencia:",aSrc:"Fuente:",open:"abrir",rating:"Tu nota",send:"Enviar ajuste",adjusting:"Claude está aplicando el ajuste…",revised:"Claude ajustó",rev:"Ajuste aplicado. Nueva versión para aprobación.",noAdj:"En la vista previa sin conexión el ajuste automático no corre; la nota quedó guardada.",adjErr:"No pude aplicar el ajuste ahora. La nota quedó guardada.",rated:"Nota",notePh:"Observación o ajuste (Claude lo aplica y crea una nueva versión)…",loading:"Cargando…",tag:"Estudio",new:"Nueva idea",search:"Buscar ideas",home:"Inicio",queue:"Para aprobar",approved:"Aprobadas",radar:"Radar",history:"Historial",all:"Todas",
   pending:"En espera",refine:"Refinar",fix:"Corrección",rejected:"Rechazadas",st_pending:"Esperando aprobación",st_radar:"Sugerencia del radar",st_approved:"Aprobada",st_rejected:"Rechazada",st_refine:"En refinamiento",st_fix:"En corrección",
   approve:"Aprobar",reject:"Rechazar",fixA:"Corregir",refineA:"Refinar",undo:"Deshacer",more:"…más",less:"Mostrar menos",notes:"Decisiones y notas",
   noPreview:"Vista previa del video aún no producida",empty:"Nada por aquí todavía.",nTitle:"Título o pregunta",nOrigin:"¿De dónde vino la curiosidad?",nLink:"Enlace (opcional)",nCat:"Categoría",cancel:"Cancelar",save:"Enviar idea",
@@ -210,7 +223,7 @@ async function patchIdea(id,patch){patch={...patch,updated_at:Date.now()};
 /* CAROLINE_EDITORIAL: what Claude gets to apply an adjustment */
 function prefs(){return events.filter(e=>e.note&&ADJUST.has(e.action)).slice(0,12).map(e=>"- "+e.note).join("\n")||"(nenhuma ainda)"}
 function buildPrompt(it,kind,note){
- const cur={title:it.title,thumb:it.thumb,format:it.format,duration:it.duration,summary:it.summary,sections:it.sections};
+ const cur={title:it.title,thumb:it.thumb,format:it.format,duration:it.duration,summary:it.summary,sections:it.sections};if(it.script)cur.script=it.script.map(c=>({id:c.id,title:c.title,narr:c.narr,visual:c.visual,assets:c.assets}));
  return `Você é a direção editorial do canal de YouTube CWS, um canal de curiosidade autoral da Caroline. Aplique o pedido dela à proposta editorial abaixo e devolva a proposta revisada.
 
 Regras:
@@ -229,10 +242,11 @@ ${prefs()}
 Proposta atual (JSON):
 ${JSON.stringify(cur)}
 
-Responda somente com um objeto JSON com as chaves: title, thumb, format, duration, summary, sections (lista de {"h","t"}), changes (uma frase curta dizendo o que você mudou).`}
+Responda somente com um objeto JSON com as chaves: title, thumb, format, duration, summary, sections (lista de {"h","t"}), script (só se a proposta atual tiver roteiro: a lista de cenas com id, title, narr, visual, assets, mantendo os ids), changes (uma frase curta dizendo o que você mudou).`}
 function cleanRev(r,it){const str=(v,d,n)=>typeof v==="string"&&v.trim()?v.trim().slice(0,n):d;
  const sec=Array.isArray(r.sections)?r.sections.filter(x=>x&&x.h&&x.t).slice(0,20).map(x=>({h:String(x.h).slice(0,120),t:String(x.t).slice(0,6000)})):it.sections;
- return{title:str(r.title,it.title,200),thumb:str(r.thumb,it.thumb,40),format:str(r.format,it.format,60),duration:str(r.duration,it.duration,30),summary:str(r.summary,it.summary,2000),sections:sec.length?sec:it.sections,changes:str(r.changes,"",400)}}
+ let scr=it.script;if(it.script&&Array.isArray(r.script)&&r.script.length){const ids=new Set((it.assets||[]).map(a=>a.id));scr=r.script.filter(c=>c&&c.narr).slice(0,40).map((c,k)=>({id:String(c.id||"c"+(k+1)).slice(0,20),t:(it.script[k]||{}).t||"",title:String(c.title||"").slice(0,120),narr:String(c.narr).slice(0,4000),visual:String(c.visual||"").slice(0,1000),assets:(Array.isArray(c.assets)?c.assets:[]).map(String).filter(a=>ids.has(a))}))}
+ return{title:str(r.title,it.title,200),thumb:str(r.thumb,it.thumb,40),format:str(r.format,it.format,60),duration:str(r.duration,it.duration,30),summary:str(r.summary,it.summary,2000),sections:sec.length?sec:it.sections,script:scr,changes:str(r.changes,"",400)}}
 
 async function act(id,action,note,value){
  const it=ideas.find(x=>x.id===id);
@@ -250,7 +264,7 @@ async function act(id,action,note,value){
   const r=await SAMPLE.json(buildPrompt(it,action,note),{modelTier:"complex"});
   const v=cleanRev(r||{},it),prev=JSON.stringify({title:it.title,thumb:it.thumb,summary:it.summary,sections:it.sections});
   const nv=(it.version||1)+1;
-  await patchIdea(id,{title:v.title,thumb:v.thumb,format:v.format,duration:v.duration,summary:v.summary,sections:v.sections,version:nv,status:"pending"});
+  const pt={title:v.title,thumb:v.thumb,format:v.format,duration:v.duration,summary:v.summary,sections:v.sections,version:nv,status:"pending"};if(v.script)pt.script=v.script;await patchIdea(id,pt);
   await logEvent({idea_id:id,action:"revision",note:v.changes,version:nv,prev});
   return true
  }catch(e){toast(T("adjErr"))}
@@ -265,7 +279,8 @@ async function addIdea(o){
 
 /* ui helpers */
 const stLabel=s=>T("st_"+s);
-const thumb=(it,extra="")=>`<div class="th" style="background:linear-gradient(135deg,hsl(${it.hue} 35% 22%),hsl(${(it.hue+40)%360} 45% 12%))"><div class="grain"></div>${extra}<b style="position:relative">${esc(it.thumb)}</b></div>`;
+const cov=c=>typeof c==="string"&&/^(capas|img)\/[\w.-]+$/.test(c)?c:"";
+const thumb=(it,extra="")=>`<div class="th" style="background:${cov(it.cover)?`url(${cov(it.cover)}) center/cover,`:""}linear-gradient(135deg,hsl(${it.hue} 35% 22%),hsl(${(it.hue+40)%360} 45% 12%))"><div class="grain"></div>${extra}<b style="position:relative">${esc(it.thumb)}</b></div>`;
 const avatar=it=>`<div class="av" style="background:${it.source==="Radar"?"#1c62b9":"var(--acc)"}">${it.source==="Radar"?"◎":"CW"}</div>`;
 const when=t=>{if(!t)return"";const d=(Date.now()-t)/1000,rtf=new Intl.RelativeTimeFormat(lang,{numeric:"auto"});
  for(const[u,s]of[["year",31536e3],["month",2592e3],["day",86400],["hour",3600],["minute",60]])if(d>=s)return rtf.format(-Math.floor(d/s),u);return rtf.format(0,"minute")};
@@ -308,10 +323,23 @@ function renderHistory(){
  $("#main").innerHTML=`<div class="cm" style="max-width:760px">${l.length?l.map(e=>evRow(e,true)).join(""):`<div class="empty">${T("empty")}</div>`}</div>`;
  document.querySelectorAll(".ev[data-id]").forEach(c=>c.onclick=()=>go("watch/"+c.dataset.id));
 }
-let lastWatch=null,descOpen=false;
+let lastWatch=null,descOpen=false,wtab="prop";
+const marks=it=>it.marks||{};
+const markBtns=(it,k)=>{const m=marks(it)[k];return`<span class="mk"><button data-m="${esc(k)}" data-v="ok" class="${m==="ok"?"on ok":""}" aria-label="${T("approve")}">✓</button><button data-m="${esc(k)}" data-v="no" class="${m==="no"?"on no":""}" aria-label="${T("reject")}">✕</button></span>`};
+function tabsHtml(it){if(!it.script&&!it.assets)return"";const A=it.assets||[],M=marks(it),ok=A.filter(a=>M[a.id]==="ok").length,no=A.filter(a=>M[a.id]==="no").length;
+ return`<div class="wtabs">${[["prop",T("tProp")],["script",T("tScript")+" · "+(it.script||[]).length],["assets",T("tAssets")+" · "+A.length]].map(([k,l])=>`<button class="chip ${wtab===k?"on":""}" data-tab="${k}">${l}</button>`).join("")}</div>
+ ${A.length?`<p class="prog">${T("progress")}: <b>${ok}</b> ✓ · <b>${no}</b> ✕ · <b>${A.length-ok-no}</b> ${T("pending").toLowerCase()}</p>`:""}`}
+function scriptHtml(it){const A=Object.fromEntries((it.assets||[]).map(a=>[a.id,a]));
+ return`<div class="scenes">${(it.script||[]).map(c=>`<div class="scene"><div class="sh"><span class="tm">${esc(c.t)}</span><b>${esc(c.title)}</b>${markBtns(it,"s:"+c.id)}</div>
+ <p class="nar">${esc(c.narr)}</p><p class="vis"><span>${T("visual")}</span> ${esc(c.visual)}</p>
+ ${(c.assets||[]).length?`<div class="ach">${c.assets.map(a=>A[a]?`<button class="achip m-${esc(marks(it)[a]||"")}" data-goa="${esc(a)}">${esc(a.toUpperCase())} · ${esc(A[a].title.slice(0,38))}</button>`:"").join("")}</div>`:""}</div>`).join("")}</div>`}
+function assetsHtml(it){const A=it.assets||[],kinds=[...new Set(A.map(a=>a.kind))];
+ return`<div class="assets">${kinds.map(k=>`<h4>${esc(k)}</h4>${A.filter(a=>a.kind===k).map(a=>{const u=/^https:\/\//.test(a.url||"")?a.url:"";return`<div class="asset" id="as-${esc(a.id)}"><div class="ah"><span class="aid">${esc(a.id.toUpperCase())}</span><b>${esc(a.title)}</b>${markBtns(it,a.id)}</div>
+ <p><span>${T("aUse")}</span> ${esc(a.use)}</p><p><span>${T("aLic")}</span> ${esc(a.license)} · ${esc(a.cost||"")}</p><p><span>${T("aSrc")}</span> ${esc(a.source)}${a.credit?" · "+esc(a.credit):""}${u?` · <a href="${esc(u)}" target="_blank" rel="noopener">${T("open")} ↗</a>`:""}</p></div>`}).join("")}`).join("")}</div>`}
+
 function renderWatch(id){
  const it=ideas.find(i=>i.id===id);if(!it)return go("home");
- const draft=$("#note")?.value||"";if(lastWatch!==id){descOpen=false}
+ const draft=$("#note")?.value||"";if(lastWatch!==id){descOpen=false;wtab="prop"}
  const ev=events.filter(e=>e.idea_id===id);
  const nexts=ideas.filter(i=>i.id!==id).slice(0,12);
  const S=it.sections||[],isBusy=busy===id,r=it.rating||0;
@@ -325,9 +353,11 @@ function renderWatch(id){
  <button class="pill no" data-a="reject" ${isBusy?"disabled":""}>👎 ${T("reject")}</button></div>
  <div class="stars" role="radiogroup" aria-label="${T("rating")}">${[1,2,3,4,5].map(n=>`<button class="${n<=r?"on":""}" data-s="${n}" aria-label="${n}">★</button>`).join("")}<span>${T("rating")}${r?": "+r+"/5":""}</span></div>
  ${isBusy?`<div class="busy"><i></i>${T("adjusting")}</div>`:""}
- <div class="desc ${descOpen?"":"clip"}" id="desc"><div class="k">${esc(it.format)} · ${esc(it.duration)} · ${esc(it.category)}</div><div class="tx" style="margin-top:6px">${esc(it.summary)}</div>
+ ${tabsHtml(it)}
+ <div ${wtab!=="prop"?"hidden":""} class="desc ${descOpen?"":"clip"}" id="desc"><div class="k">${esc(it.format)} · ${esc(it.duration)} · ${esc(it.category)}</div><div class="tx" style="margin-top:6px">${esc(it.summary)}</div>
  <div class="more">${S.map(s=>`<h4>${esc(s.h)}</h4><div class="tx">${esc(s.t)}</div>`).join("")}</div>
- ${S.length?`<button class="tog" id="tog">${descOpen?T("less"):T("more")}</button>`:""}</div></div>
+ ${S.length?`<button class="tog" id="tog">${descOpen?T("less"):T("more")}</button>`:""}</div>
+ ${wtab==="script"?scriptHtml(it):""}${wtab==="assets"?assetsHtml(it):""}</div>
  <div class="cm"><h3>${T("notes")} · ${ev.length}</h3>
  <div class="cbox"><div class="av" style="background:var(--acc)">CW</div><textarea id="note" placeholder="${T("notePh")}"></textarea><button class="pill" id="send" ${isBusy?"disabled":""}>${T("send")}</button></div>
  ${ev.map(e=>evRow(e,false)).join("")}</div>
@@ -336,6 +366,10 @@ function renderWatch(id){
  $("#note").value=draft;
  $("#tog")&&($("#tog").onclick=()=>{descOpen=!descOpen;$("#desc").classList.toggle("clip",!descOpen);$("#tog").textContent=descOpen?T("less"):T("more")});
  document.querySelectorAll(".up").forEach(c=>c.onclick=()=>go("watch/"+c.dataset.id));
+ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{wtab=b.dataset.tab;render()});
+ document.querySelectorAll("[data-goa]").forEach(b=>b.onclick=()=>{wtab="assets";render();document.getElementById("as-"+b.dataset.goa)?.scrollIntoView({block:"center"})});
+ document.querySelectorAll("[data-m]").forEach(b=>b.onclick=async()=>{const k=b.dataset.m,v=b.dataset.v,M={...marks(it)};M[k]=M[k]===v?null:v;if(!M[k])delete M[k];
+  try{await patchIdea(id,{marks:M});if(MODE!=="art")render()}catch(e){toast("Erro "+e.message)}});
  document.querySelectorAll("[data-s]").forEach(b=>b.onclick=async()=>{const n=+b.dataset.s;try{await act(id,"rate","",n===r?0:n);render()}catch(e){toast("Erro "+e.message)}});
  const run=async(a,note)=>{
   try{$("#note").value="";const rev=await act(id,a,note);toast(rev?T("rev"):T("done"));descOpen=!!rev||descOpen;render()}

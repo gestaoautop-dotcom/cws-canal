@@ -1,0 +1,360 @@
+{
+ "script": [
+  {
+   "id": "c1",
+   "t": "0:00",
+   "title": "Gancho",
+   "narr": "Sabe quando você termina um filme e não consegue parar de pensar na história? Foi o que aconteceu comigo com o Ivan. Óbvio que não me contentei com o filme. Eu precisava saber o que tinha acontecido de verdade com aquele gorila. E quanto mais eu pesquisava, mais me perguntava como tanta gente conseguiu amar um animal sem perceber o que estava fazendo com ele. Deixa eu te contar.",
+   "visual": "Tela preta. Entra devagar a foto do Ivan em 2009, close no olhar. Título: IVAN.",
+   "assets": [
+    "f1"
+   ]
+  },
+  {
+   "id": "c2",
+   "t": "0:37",
+   "title": "Filme × realidade",
+   "narr": "No filme, o Ivan mora num shopping da Flórida, conversa com uma elefanta e com um cachorro e planeja uma fuga. Quase nada disso aconteceu. O shopping existiu, sim. Ficava em Tacoma, no estado de Washington, e se chamava B&I. Mas não tinha bichos conversando. Tinha um gorila sozinho.",
+   "visual": "Cartela dividida: à esquerda 'NO FILME', à direita 'NA VIDA REAL'. Itens aparecendo um a um. Sem imagens da Disney.",
+   "assets": [
+    "p4"
+   ]
+  },
+  {
+   "id": "c3",
+   "t": "1:06",
+   "title": "De onde ele veio",
+   "narr": "O Ivan nasceu por volta de 1962, na região onde hoje fica a República Democrática do Congo. Ainda filhote, foi capturado junto com uma fêmea pequena. Em 1964, o dono do B&I, Earl Irwin, comprou os dois de um comerciante de animais e trouxe para Tacoma, para atrair clientes. A fêmea morreu poucos meses depois. O Ivan ficou.",
+   "visual": "Mapa animado: Congo → Tacoma, linha fina atravessando o oceano. Datas na linha do tempo.",
+   "assets": [
+    "p1",
+    "p3",
+    "h2"
+   ]
+  },
+  {
+   "id": "c4",
+   "t": "1:39",
+   "title": "Criado como um filho",
+   "narr": "Nos primeiros anos, ele não morou numa jaula. Morou numa casa. A família do gerente do pet shop do B&I criou o Ivan dentro de casa, como se fosse uma criança. Até que ele cresceu. Um gorila de três, quatro anos já é forte demais para caber numa casa.",
+   "visual": "Foto de arquivo da família com o Ivan bebê (a licenciar). Se não houver licença: ilustração identificada como reconstrução.",
+   "assets": [
+    "h1",
+    "p6"
+   ]
+  },
+  {
+   "id": "c5",
+   "t": "2:07",
+   "title": "A jaula",
+   "narr": "Em 4 de março de 1967, o Ivan foi levado para um recinto construído dentro da loja. Mais ou menos quatro metros por quatro. Tinha uma janela para o público, uma televisão, um pneu e uma barra para ele se pendurar. As pessoas vinham de longe para ver o gorila do shopping. Ele chegou a pintar com os dedos. Foram 27 anos ali dentro. Sem outro gorila. Sem céu.",
+   "visual": "Planta baixa animada da jaula em escala real, com a silhueta de um gorila adulto e de uma pessoa ao lado. Fotos de 1973 do Ivan na jaula.",
+   "assets": [
+    "p2",
+    "h1",
+    "h3"
+   ]
+  },
+  {
+   "id": "c6",
+   "t": "2:45",
+   "title": "Quando alguém percebeu",
+   "narr": "Em 1987, uma organização de proteção animal de Washington, a PAWS, começou uma campanha para tirar o Ivan dali. Levou mais de sete anos. Teve abaixo-assinado, protesto na porta da loja, boicote, anúncio em jornal. Em 1991, um documentário da National Geographic, The Urban Gorilla, mostrou o Ivan sozinho no concreto ao lado de outro gorila, o Willie B., que estava reaprendendo a viver ao ar livre em Atlanta. A comparação foi tão forte que o caso virou assunto no país inteiro.",
+   "visual": "Fotos de protestos (PAWS, com autorização). Trecho do documentário de 1991 (a licenciar). Placa da estátua do Willie B.",
+   "assets": [
+    "h5",
+    "v1",
+    "f5"
+   ]
+  },
+  {
+   "id": "c7",
+   "t": "3:29",
+   "title": "A saída",
+   "narr": "Em 1994, com a loja em crise financeira e a pressão do público, os donos abriram mão do Ivan. Ele foi doado ao zoológico de Seattle, o Woodland Park, que não tinha espaço para ele e o emprestou de forma permanente ao Zoo Atlanta. Atlanta foi escolhida porque a equipe já tinha experiência em socializar um gorila que viveu sozinho. Em outubro de 1994, o Ivan fez a viagem.",
+   "visual": "Mapa: Tacoma → Seattle → Atlanta. Cobertura de TV da mudança (a licenciar).",
+   "assets": [
+    "p1",
+    "v2",
+    "f6"
+   ]
+  },
+  {
+   "id": "c8",
+   "t": "4:07",
+   "title": "O céu",
+   "narr": "Na primavera de 1995, o Ivan saiu ao ar livre pela primeira vez em quase 30 anos. Conheceu outros gorilas. Conviveu com fêmeas, mas nunca se integrou de verdade ao grupo e não teve filhotes. Quem cuidava dele dizia que ele criou laços fortes com os tratadores. Talvez porque humanos fossem a única família que ele conheceu.",
+   "visual": "Foto do Ivan em Atlanta (2009). Gorilas no habitat do Zoo Atlanta, identificados como 'outros gorilas do zoo'.",
+   "assets": [
+    "f1",
+    "f4",
+    "h4"
+   ]
+  },
+  {
+   "id": "c9",
+   "t": "4:39",
+   "title": "O fim e o legado",
+   "narr": "Em 20 de agosto de 2012, o Ivan foi anestesiado para um exame e não acordou. Tinha 50 anos, idade avançada para um gorila. As cinzas voltaram para Tacoma, a pedido da família Irwin. Em 2016, uma estátua de bronze dele foi inaugurada perto da entrada do zoológico de Point Defiance, em Tacoma. E a história virou livro, peça e filme.",
+   "visual": "Memorial do Ivan no Zoo Atlanta. Entrada do Point Defiance Zoo. Linha do tempo fechando em 2016.",
+   "assets": [
+    "f2",
+    "f3",
+    "p3"
+   ]
+  },
+  {
+   "id": "c10",
+   "t": "5:13",
+   "title": "Fechamento",
+   "narr": "O que mais me pega nessa história não é a jaula. É que muita gente amava o Ivan de verdade. Gente que atravessava o estado para ver o gorila do shopping. E foi justamente esse amor que deixou ele lá por tanto tempo. Amar não é a mesma coisa que entender do que o outro precisa. O Ivan precisou de 27 anos para alguém perceber a diferença.",
+   "visual": "Volta a foto do Ivan em 2009, em silêncio. Fade para o logo CWS.",
+   "assets": [
+    "f1"
+   ]
+  }
+ ],
+ "assets": [
+  {
+   "id": "f1",
+   "kind": "foto",
+   "title": "Ivan no Zoo Atlanta (2009)",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Ivan_the_Gorilla.jpg",
+   "license": "CC BY 2.0",
+   "credit": "james (jehervey, Flickr)",
+   "use": "Capa e cenas 1, 8 e 10",
+   "cost": "Grátis, com crédito"
+  },
+  {
+   "id": "f2",
+   "kind": "foto",
+   "title": "Memorial do Ivan no Zoo Atlanta",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Ivan_the_Gorilla_Memorial.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "Pennsylvania2",
+   "use": "Cena 9",
+   "cost": "Grátis, com crédito"
+  },
+  {
+   "id": "f3",
+   "kind": "foto",
+   "title": "Entrada do Point Defiance Zoo (2006)",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:PDZA_Entrance.jpg",
+   "license": "CC0 (domínio público)",
+   "credit": "Takinzinnia",
+   "use": "Cena 9 (onde fica a estátua)",
+   "cost": "Grátis"
+  },
+  {
+   "id": "f4",
+   "kind": "foto",
+   "title": "Gorilas no Zoo Atlanta (não é o Ivan)",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Gorillas_-_Zoo_Atlanta_-_Atlanta,_Georgia.jpg",
+   "license": "CC BY 2.0",
+   "credit": "David Berkowitz",
+   "use": "Cena 8, com legenda 'outros gorilas do zoo'",
+   "cost": "Grátis, com crédito"
+  },
+  {
+   "id": "f5",
+   "kind": "foto",
+   "title": "Placa da estátua do Willie B.",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Willie_B._plaque.jpg",
+   "license": "CC BY-SA 4.0",
+   "credit": "JJonahJackalope",
+   "use": "Cena 6",
+   "cost": "Grátis, com crédito"
+  },
+  {
+   "id": "f6",
+   "kind": "foto",
+   "title": "Gorila no Woodland Park Zoo (não é o Ivan)",
+   "source": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Seattle-gorilla.jpg",
+   "license": "CC BY 2.0",
+   "credit": "Bev Sykes",
+   "use": "Cena 7, com legenda",
+   "cost": "Grátis, com crédito"
+  },
+  {
+   "id": "h1",
+   "kind": "foto histórica",
+   "title": "Ivan na jaula do B&I, 5 de setembro de 1973 (série Richards Studio)",
+   "source": "Tacoma Public Library, Northwest Room",
+   "url": "https://northwestroom.tacomalibrary.org/index.php/d163776-10c",
+   "license": "Pedir autorização e pagar taxa de uso à biblioteca",
+   "credit": "Richards Studio / Tacoma Public Library",
+   "use": "Cenas 4 e 5 (as imagens mais fortes do vídeo)",
+   "cost": "Taxa por imagem (a consultar)"
+  },
+  {
+   "id": "h2",
+   "kind": "foto histórica",
+   "title": "Foto de 1964 encomendada pela B&I (anúncio da chegada)",
+   "source": "Tacoma Public Library, Northwest Room",
+   "url": "https://northwestroom.tacomalibrary.org/index.php/d142671-4",
+   "license": "Pedir autorização à biblioteca",
+   "credit": "Richards Studio / Tacoma Public Library",
+   "use": "Cena 3",
+   "cost": "Taxa por imagem (a consultar)"
+  },
+  {
+   "id": "h3",
+   "kind": "foto histórica",
+   "title": "Ivan pintando com os dedos no B&I (1988)",
+   "source": "AP Images",
+   "url": "https://www.apimages.com/",
+   "license": "Licença paga da AP",
+   "credit": "Associated Press",
+   "use": "Cena 5",
+   "cost": "Pago (a orçar)"
+  },
+  {
+   "id": "h4",
+   "kind": "foto histórica",
+   "title": "Ivan no Zoo Atlanta, 1996 (John Bazemore)",
+   "source": "AP Images",
+   "url": "https://www.apimages.com/",
+   "license": "Licença paga da AP",
+   "credit": "John Bazemore / AP",
+   "use": "Cena 8",
+   "cost": "Pago (a orçar)"
+  },
+  {
+   "id": "h5",
+   "kind": "foto histórica",
+   "title": "Protestos da campanha pela libertação do Ivan",
+   "source": "PAWS",
+   "url": "https://www.paws.org/about/history/ivan-the-gorilla/",
+   "license": "Pedir autorização à PAWS",
+   "credit": "PAWS",
+   "use": "Cena 6",
+   "cost": "Possivelmente grátis com crédito"
+  },
+  {
+   "id": "v1",
+   "kind": "vídeo",
+   "title": "Trecho de The Urban Gorilla (1991): Ivan e Willie B.",
+   "source": "Allison Argo / ArgoFilms, National Geographic Explorer",
+   "url": "https://en.wikipedia.org/wiki/The_Urban_Gorilla",
+   "license": "Licenciar trecho com a ArgoFilms / National Geographic",
+   "credit": "The Urban Gorilla (1991), dir. Allison Argo",
+   "use": "Cena 6 (10 a 20 segundos)",
+   "cost": "Pago (a orçar)"
+  },
+  {
+   "id": "v2",
+   "kind": "vídeo",
+   "title": "Cobertura de TV da mudança (1994) e da morte (2012)",
+   "source": "Arquivos de emissoras de Seattle/Tacoma (KING 5, KOMO)",
+   "url": "",
+   "license": "Licenciar com a emissora",
+   "credit": "Emissora a definir",
+   "use": "Cenas 7 e 9",
+   "cost": "Pago (a orçar)"
+  },
+  {
+   "id": "v3",
+   "kind": "vídeo",
+   "title": "Cenas do filme The One and Only Ivan (Disney, 2020)",
+   "source": "Disney",
+   "url": "",
+   "license": "Não recomendado: material da Disney protegido",
+   "credit": "—",
+   "use": "Não usar. A comparação filme × realidade fica em cartelas e narração",
+   "cost": "—"
+  },
+  {
+   "id": "p1",
+   "kind": "animação própria",
+   "title": "Mapa animado Congo → Tacoma → Seattle → Atlanta",
+   "source": "Estúdio CWS",
+   "url": "",
+   "license": "Próprio",
+   "credit": "CWS",
+   "use": "Cenas 3 e 7",
+   "cost": "Grátis"
+  },
+  {
+   "id": "p2",
+   "kind": "animação própria",
+   "title": "Planta baixa da jaula em escala real (≈4,3 × 4,3 m) com silhueta de gorila e pessoa",
+   "source": "Estúdio CWS",
+   "url": "",
+   "license": "Próprio",
+   "credit": "CWS",
+   "use": "Cena 5",
+   "cost": "Grátis"
+  },
+  {
+   "id": "p3",
+   "kind": "animação própria",
+   "title": "Linha do tempo 1962 → 2016",
+   "source": "Estúdio CWS",
+   "url": "",
+   "license": "Próprio",
+   "credit": "CWS",
+   "use": "Cenas 3 e 9",
+   "cost": "Grátis"
+  },
+  {
+   "id": "p4",
+   "kind": "animação própria",
+   "title": "Cartelas 'No filme × Na vida real'",
+   "source": "Estúdio CWS",
+   "url": "",
+   "license": "Próprio",
+   "credit": "CWS",
+   "use": "Cena 2",
+   "cost": "Grátis"
+  },
+  {
+   "id": "p6",
+   "kind": "reconstrução",
+   "title": "Ilustração do Ivan filhote com a família (só se não houver foto licenciada)",
+   "source": "Estúdio CWS (ilustração)",
+   "url": "",
+   "license": "Próprio, com selo 'reconstrução ilustrativa' na tela",
+   "credit": "CWS",
+   "use": "Cena 4",
+   "cost": "Grátis"
+  },
+  {
+   "id": "a1",
+   "kind": "áudio",
+   "title": "Narração com a voz da Caroline",
+   "source": "Gravação própria",
+   "url": "",
+   "license": "Próprio",
+   "credit": "Caroline",
+   "use": "Vídeo inteiro",
+   "cost": "Grátis"
+  },
+  {
+   "id": "a2",
+   "kind": "áudio",
+   "title": "Trilha documental calma (piano e cordas)",
+   "source": "Biblioteca de trilhas licenciadas (Epidemic Sound ou Artlist)",
+   "url": "",
+   "license": "Assinatura da biblioteca",
+   "credit": "A definir",
+   "use": "Vídeo inteiro",
+   "cost": "Assinatura mensal"
+  }
+ ],
+ "sections_extra": [
+  {
+   "h": "Fontes dos fatos do roteiro",
+   "t": "Zoo Atlanta (zooatlanta.org/ivan): chegada em out/1994, primeira vez ao ar livre na primavera de 1995, convívio com fêmeas, sem filhotes, morte em 20/08/2012.\nPAWS: campanha a partir de 1987, mais de 7 anos, abaixo-assinados, protestos, boicote, US$ 30 mil, documentário de 1991.\nHistoryLink (ensaio 20534): mudança para a jaula em 4/3/1967, captura em 1964, criação pela família Johnston.\nTacoma Public Library (fotos de 1973): recinto 14 × 14 pés, Burma comprada junto em 1964.\nSeattle Times (1994): crise financeira da B&I.\nPoint Defiance Zoo / News Tribune: estátua de bronze inaugurada em 26/10/2016, do artista Douglas Granum."
+  },
+  {
+   "h": "A verificar antes de gravar",
+   "t": "• Detalhes da infância na casa da família (roupas, comer à mesa): aparecem em reportagens, mas confirmar numa fonte primária.\n• Se as pinturas do Ivan eram vendidas pela loja.\n• Se a B&I também tinha elefante e chimpanzés na época (AJC menciona)."
+  }
+ ]
+}
