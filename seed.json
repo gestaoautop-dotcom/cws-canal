@@ -169,7 +169,8 @@
     "license": "CC BY 2.0",
     "credit": "james (jehervey, Flickr)",
     "use": "Capa e cenas 1, 8 e 10",
-    "cost": "Grátis, com crédito"
+    "cost": "Grátis, com crédito",
+    "img": "img/f1.jpg"
    },
    {
     "id": "f2",
@@ -180,7 +181,8 @@
     "license": "CC BY-SA 4.0",
     "credit": "Pennsylvania2",
     "use": "Cena 9",
-    "cost": "Grátis, com crédito"
+    "cost": "Grátis, com crédito",
+    "img": "img/f2.jpg"
    },
    {
     "id": "f3",
@@ -191,7 +193,8 @@
     "license": "CC0 (domínio público)",
     "credit": "Takinzinnia",
     "use": "Cena 9 (onde fica a estátua)",
-    "cost": "Grátis"
+    "cost": "Grátis",
+    "img": "img/f3.jpg"
    },
    {
     "id": "f4",
@@ -202,7 +205,8 @@
     "license": "CC BY 2.0",
     "credit": "David Berkowitz",
     "use": "Cena 8, com legenda 'outros gorilas do zoo'",
-    "cost": "Grátis, com crédito"
+    "cost": "Grátis, com crédito",
+    "img": "img/f4.jpg"
    },
    {
     "id": "f5",
@@ -213,7 +217,8 @@
     "license": "CC BY-SA 4.0",
     "credit": "JJonahJackalope",
     "use": "Cena 6",
-    "cost": "Grátis, com crédito"
+    "cost": "Grátis, com crédito",
+    "img": "img/f5.jpg"
    },
    {
     "id": "f6",
@@ -224,7 +229,8 @@
     "license": "CC BY 2.0",
     "credit": "Bev Sykes",
     "use": "Cena 7, com legenda",
-    "cost": "Grátis, com crédito"
+    "cost": "Grátis, com crédito",
+    "img": "img/f6.jpg"
    },
    {
     "id": "h1",
@@ -391,7 +397,8 @@
     "use": "Vídeo inteiro",
     "cost": "Assinatura mensal"
    }
-  ]
+  ],
+  "cover": "capas/ivan.jpg"
  },
  {
   "id": "willie-b",
@@ -413,7 +420,8 @@
     "h": "Status da pesquisa",
     "t": "Ainda não verificado. Se aprovar, a pesquisa completa começa e volta como proposta editorial."
    }
-  ]
+  ],
+  "cover": "capas/willie-b.jpg"
  },
  {
   "id": "chicago-rio",
@@ -435,7 +443,8 @@
     "h": "Status da pesquisa",
     "t": "Ainda não verificado. Se aprovar, a pesquisa completa começa e volta como proposta editorial."
    }
-  ]
+  ],
+  "cover": "capas/chicago-rio.jpg"
  },
  {
   "id": "polvo",
@@ -457,6 +466,7 @@
     "h": "Status da pesquisa",
     "t": "Ainda não verificado. Se aprovar, a pesquisa completa começa e volta como proposta editorial."
    }
-  ]
+  ],
+  "cover": "capas/polvo.jpg"
  }
 ]

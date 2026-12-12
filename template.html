@@ -115,6 +115,7 @@ main{flex:1;min-width:0;padding:0 24px 40px}
 .mk{display:flex;gap:4px;flex:none}.mk button{width:34px;height:34px;border-radius:50%;background:var(--bg3);font-weight:700}
 .mk button.on.ok{background:var(--ok);color:#fff}.mk button.on.no{background:var(--no);color:#fff}
 .asset a{color:#1c62b9;font-weight:600}
+.aimg{display:block;width:100%;max-width:360px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:10px;background:var(--bg3)}
 .toast{position:fixed;left:16px;bottom:16px;background:var(--fg);color:var(--bg);padding:12px 16px;border-radius:8px;z-index:60;font-size:14px;max-width:calc(100% - 32px)}
 .demo{background:#1c62b9;color:#fff;font-size:12px;text-align:center;padding:4px}
 .bnav{display:none}
@@ -334,7 +335,7 @@ function scriptHtml(it){const A=Object.fromEntries((it.assets||[]).map(a=>[a.id,
  <p class="nar">${esc(c.narr)}</p><p class="vis"><span>${T("visual")}</span> ${esc(c.visual)}</p>
  ${(c.assets||[]).length?`<div class="ach">${c.assets.map(a=>A[a]?`<button class="achip m-${esc(marks(it)[a]||"")}" data-goa="${esc(a)}">${esc(a.toUpperCase())} · ${esc(A[a].title.slice(0,38))}</button>`:"").join("")}</div>`:""}</div>`).join("")}</div>`}
 function assetsHtml(it){const A=it.assets||[],kinds=[...new Set(A.map(a=>a.kind))];
- return`<div class="assets">${kinds.map(k=>`<h4>${esc(k)}</h4>${A.filter(a=>a.kind===k).map(a=>{const u=/^https:\/\//.test(a.url||"")?a.url:"";return`<div class="asset" id="as-${esc(a.id)}"><div class="ah"><span class="aid">${esc(a.id.toUpperCase())}</span><b>${esc(a.title)}</b>${markBtns(it,a.id)}</div>
+ return`<div class="assets">${kinds.map(k=>`<h4>${esc(k)}</h4>${A.filter(a=>a.kind===k).map(a=>{const u=/^https:\/\//.test(a.url||"")?a.url:"";return`<div class="asset" id="as-${esc(a.id)}">${cov(a.img||(it.assetImg||{})[a.id])?`<img class="aimg" src="${cov(a.img||(it.assetImg||{})[a.id])}" alt="${esc(a.title)}" loading="lazy">`:""}<div class="ah"><span class="aid">${esc(a.id.toUpperCase())}</span><b>${esc(a.title)}</b>${markBtns(it,a.id)}</div>
  <p><span>${T("aUse")}</span> ${esc(a.use)}</p><p><span>${T("aLic")}</span> ${esc(a.license)} · ${esc(a.cost||"")}</p><p><span>${T("aSrc")}</span> ${esc(a.source)}${a.credit?" · "+esc(a.credit):""}${u?` · <a href="${esc(u)}" target="_blank" rel="noopener">${T("open")} ↗</a>`:""}</p></div>`}).join("")}`).join("")}</div>`}
 
 function renderWatch(id){
