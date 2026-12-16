@@ -1,6 +1,6 @@
 // CWS Media — API, login e rotina diária (Cloudflare Worker + D1 cws-canal).
 // Login: a mesma senha do app CWS, conferida pelo Worker cws-leonardo via service binding. Nenhum segredo mora aqui.
-import { PROGRAMS, CHECKS, checkLink, pickLink, buildDescription, gates, packHash, videoId, parseFeed, canMove } from "./rules.js";
+import { PROGRAMS, CHECKS, checkLink, pickLink, buildDescription, gates, packHash, videoId, parseFeed, canMove, gains } from "./rules.js";
 
 const STUDIO = "https://claude.ai/artifact/EPzaKXKuRLzwCWiDR8mMMc";
 const SEC = { "x-content-type-options": "nosniff", "x-frame-options": "DENY", "referrer-policy": "no-referrer", "strict-transport-security": "max-age=31536000", "permissions-policy": "camera=(), microphone=(), geolocation=()",
@@ -49,8 +49,9 @@ const audit = (db, action, entity, detail, actor = "Caroline") => db.prepare("IN
 async function load(db) {
   const q = ["SELECT * FROM organizations", "SELECT * FROM channels ORDER BY sort", "SELECT * FROM content ORDER BY updated_at DESC", "SELECT * FROM products ORDER BY name", "SELECT * FROM content_products", "SELECT * FROM links ORDER BY created_at DESC",
     "SELECT a.* FROM approvals a JOIN (SELECT content_id, MAX(id) m FROM approvals GROUP BY content_id) x ON x.m=a.id", "SELECT * FROM publications ORDER BY at DESC", "SELECT m.* FROM metrics m JOIN (SELECT video_id, MAX(day) d FROM metrics GROUP BY video_id) x ON x.video_id=m.video_id AND x.d=m.day ORDER BY m.views DESC",
-    "SELECT * FROM transactions ORDER BY day DESC LIMIT 500", "SELECT * FROM integrations ORDER BY sort", "SELECT * FROM control", "SELECT * FROM audit ORDER BY id DESC LIMIT 60", "SELECT * FROM sources ORDER BY id"];
-  const k = ["orgs", "channels", "content", "products", "cp", "links", "approvals", "publications", "metrics", "transactions", "integrations", "control", "audit", "sources"];
+    "SELECT * FROM transactions ORDER BY day DESC LIMIT 500", "SELECT * FROM integrations ORDER BY sort", "SELECT * FROM control", "SELECT * FROM audit ORDER BY id DESC LIMIT 60", "SELECT * FROM sources ORDER BY id",
+    "SELECT day, channel_id, video_id, views FROM metrics WHERE day >= date('now','-90 day') ORDER BY day"];
+  const k = ["orgs", "channels", "content", "products", "cp", "links", "approvals", "publications", "metrics", "transactions", "integrations", "control", "audit", "sources", "readings"];
   const r = await db.batch(q.map(x => db.prepare(x))), s = Object.fromEntries(k.map((n, i) => [n, r[i].results]));
   for (const c of s.content) { try { c.checks = JSON.parse(c.checks) } catch { c.checks = {} } }
   s.paused = s.control.find(x => x.key === "paused")?.value === "1";
@@ -85,8 +86,9 @@ async function state(db) {
     else if (p.relation !== "PESQUISADO" && !s.links.some(l => l.product_id === p.id && l.status !== "SUSPENSO")) todo.push({ k: "link_new", w: 2.2, product: p.id });
   }
   s.todo = todo.sort((a, b) => a.w - b.w);
+  s.gains = gains(s.readings);
   s.programs = Object.keys(PROGRAMS); s.studio = STUDIO;
-  delete s.cp; delete s.control; delete s.approvals; delete s.sources;
+  delete s.cp; delete s.control; delete s.approvals; delete s.sources; delete s.readings;
   return s;
 }
 const one = async (db, t, id) => { const r = await db.prepare(`SELECT * FROM ${t} WHERE id=?`).bind(id).first(); if (!r) throw new Err("not_found", 404); return r; };

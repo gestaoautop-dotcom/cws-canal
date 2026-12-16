@@ -103,3 +103,24 @@ export function canMove(from, to) {
   if (!FREE.includes(to) || from === "PUBLICADO") return false;
   return to === "PAUSADO" || to === "REJEITADO" ? from !== to : (NEXT[from] || []).includes(to);
 }
+
+/** Visualizações novas entre leituras. A primeira leitura de cada canal é só a base: não conta como ganho. */
+export function gains(rows) {
+  const byDay = new Map(), last = new Map(), since = new Map(), out = [], video = {};
+  for (const r of rows) byDay.set(r.day, [...(byDay.get(r.day) || []), r]);
+  for (const day of [...byDay.keys()].sort()) {
+    let sum = 0, from = null;
+    const read = new Set();
+    for (const r of byDay.get(day)) {
+      read.add(r.channel_id);
+      if (!since.has(r.channel_id)) continue;
+      const g = r.views - (last.get(r.video_id) ?? 0);
+      sum += g; video[r.video_id] = g;
+      if (!from || since.get(r.channel_id) < from) from = since.get(r.channel_id);
+    }
+    if (from) out.push({ day, from, views: sum });
+    for (const r of byDay.get(day)) last.set(r.video_id, r.views);
+    for (const c of read) since.set(c, day);
+  }
+  return { days: out, video };
+}

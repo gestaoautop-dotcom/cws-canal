@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { start, yt } from "./harness.mjs";
-import { checkLink, buildDescription, videoId, canMove, parseFeed } from "../src/rules.js";
+import { checkLink, buildDescription, videoId, canMove, parseFeed, gains } from "../src/rules.js";
 
 const E = await start(), { api, db } = E;
 test.after(() => E.mf.dispose());
@@ -108,4 +108,10 @@ test("regras puras: Short sem link, IDs, etapas e feed", () => {
 test("toda ação fica registrada e as páginas têm cabeçalhos de segurança", async () => {
   assert.ok((await api("state")).j.audit.length > 10);
   const r = await fetch(E.url); assert.equal(r.status, 200); assert.match(r.headers.get("content-security-policy"), /frame-ancestors 'none'/);
+});
+test("ganhos: primeira leitura é base, vídeo novo conta, canal novo não infla", () => {
+  const r = (day, channel_id, video_id, views) => ({ day, channel_id, video_id, views });
+  const g = gains([r("2026-12-16", "a", "v1", 100), r("2026-12-17", "a", "v1", 130), r("2026-12-17", "a", "v2", 5), r("2026-12-17", "b", "w", 9000), r("2026-12-20", "a", "v1", 131), r("2026-12-20", "b", "w", 9010)]);
+  assert.deepEqual(g.days, [{ day: "2026-12-17", from: "2026-12-16", views: 35 }, { day: "2026-12-20", from: "2026-12-17", views: 11 }]);
+  assert.equal(g.video.v1, 1); assert.deepEqual(gains([r("2026-12-16", "a", "v1", 100)]).days, []);
 });
