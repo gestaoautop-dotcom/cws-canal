@@ -1,0 +1,12 @@
+{
+  "name": "cws-canal",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/media.test.mjs",
+    "dev": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "4.175.0"
+  }
+}

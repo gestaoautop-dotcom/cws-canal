@@ -1,19 +1,29 @@
-# CWS · Estúdio
+# CWS Media
 
-App estilo YouTube para aprovar as ideias do canal CWS. Cada ideia é um "vídeo": abrir mostra a proposta editorial e os botões Aprovar · Corrigir · Refinar · Rejeitar. Toda decisão fica no histórico com a versão da proposta.
+Painel dos canais de YouTube da CWS em `canal.carolinew.net`: pauta → revisão → produtos e links → aprovação → publicação conferida → números. Leve, responsivo, claro/escuro, idioma automático (pt/en/es).
 
-- `public/index.html` — o app inteiro (leve, responsivo, claro/escuro, idioma automático pt/en/es)
-- `src/worker.js` — API em Cloudflare Worker, dados no D1 `cws-canal` (tabelas criadas sozinhas no primeiro acesso)
-- `wrangler.jsonc` — configuração, incluindo o domínio `canal.carolinew.net`
+| Parte | Onde |
+|---|---|
+| Interface | `app/` |
+| API, login e rotina diária | `src/media.js` |
+| Regras (links, descrição, travas) | `src/rules.js` |
+| Banco (D1 `cws-canal`) | `migrations/` |
+| Testes | `test/` |
+| Estúdio anterior (roteiros no Claude) | `/estudio`, código em `public/`, `src/worker.js`, `src/redirect.js` |
 
-## Como está hoje
-`canal.carolinew.net` redireciona para o app no Claude (https://claude.ai/artifact/EPzaKXKuRLzwCWiDR8mMMc), onde os ajustes automáticos usam a assinatura do Claude, sem chave de API. A versão própria (Worker + D1) continua no repositório para quando fizer sentido.
+## Regras que o servidor garante
+- A aprovação final vale para um pacote exato (título, descrição, arquivo, produtos, links). Qualquer mudança derruba a aprovação.
+- Publicação só é registrada depois de conferida no YouTube: o vídeo existe e é do canal certo. O painel não envia vídeos.
+- Link de afiliado: só domínio oficial, sem modelo ou placeholder, com modelo do produto confirmado e na conta certa. Link de uma empresa não entra no canal de outra.
+- Em Shorts, a descrição sai sem URL, porque ela não é clicável.
+- Número que não pôde ser lido aparece como "não disponível", nunca como zero.
 
-## Deploy da versão própria (opcional)
-1. Cloudflare → Workers & Pages → Create → Import a repository → `cws-canal`. Build command vazio, deploy command `npx wrangler deploy`.
-2. No Worker `cws-canal` → Settings → Variables and Secrets → adicionar **Secret** `STUDIO_TOKEN` com o código de acesso que você quiser, e o Secret `ANTHROPIC_API_KEY` (chave da Claude API) para os ajustes automáticos.
-3. Abrir https://canal.carolinew.net e digitar o código.
+## Login e segredos
+O login usa a senha do app CWS, conferida pelo Worker `cws-leonardo` (service binding `LEONARDO`). Não há segredo neste repositório nem neste Worker.
 
-Depois disso, todo push no GitHub publica sozinho.
-
-Opcional, mais seguro: Cloudflare Zero Trust → Access → proteger `canal.carolinew.net` com login por e-mail.
+## Rodar e publicar
+- `npm ci && npm test`
+- Banco novo: aplicar `migrations/0001_media.sql` no D1.
+- Push na `main` publica (Workers Builds). Voltar atrás: em `wrangler.jsonc`, usar `"main": "src/redirect.js"` e tirar `assets`, `services` e `triggers`.
+- Rotina diária às 07:17 (São Paulo): lê o feed público dos canais com ID confirmado.
+- Backup do banco: Time Travel do D1.
